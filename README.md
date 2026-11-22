@@ -13,6 +13,7 @@ The Claude skills and tools that I use on Claude desktop, Claude cloud sessions,
 | `skills/reverse-engineer-anything.zip` | The REA skill (from REA 6.8.0). It needs the REA server: see [INSTALL-REA.md](INSTALL-REA.md). |
 | `skills/content-triage.zip` | My skill: watch a short list of YouTube and X sources, and sort each new item into Learn, Skill, Mindset, Jobhunt or Skip against my goals. Needs the Claude desktop app's built-in browser. |
 | `skills/verify-skill-setup.zip` | My skill: make a `verify` skill for a repo, so Claude starts the app, drives it end to end and checks the result before each commit (stop after 3 failed fix rounds; optional diff-triggered checklist). |
+| `skills/subagent-fold-audit.zip` | My skill: audit an agent system with an orchestrator and subagents. It tells which subagents to fold into one loop as skills and tools, and which to keep, and writes a migration plan with the evals to run first. It changes no code. |
 | `skills-src/decompile-java-artifact/` | Source of the decompile skill. |
 | `skills-src/content-triage/`, `content-triage/` | Source of the content-triage skill, and its design glossary and ADRs. |
 | `install-rea-mac.sh` | Installs the REA server on a Mac for Claude Desktop and Claude Code. |
