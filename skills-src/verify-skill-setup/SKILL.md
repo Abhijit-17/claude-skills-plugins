@@ -3,8 +3,8 @@ name: verify-skill-setup
 description: Makes a `verify` skill for one repo, so that Claude can start the app, use it end to end and check the result before each commit, with a stop rule after three failed fix rounds and an optional diff-triggered reliability checklist. Use when the user asks for verify setup, a verify skill or a verification loop for a repo, or starts agent work on a repo that has no fast end-to-end check.
 license: MIT
 metadata:
-  build: "2026-11-17.1"
-  source: "Addy Osmani, How the Claude Code team thinks about verification (claude.dev, 2026-11); approved as content-triage Proposal S-20261117-1"
+  build: "2026-11-22.1"
+  source: "Addy Osmani, How the Claude Code team thinks about verification (claude.dev, 2026-11); approved as content-triage Proposal S-20261117-1; Stop hook with exit code 2: Lydia Hallie, https://x.com/lydiahallie/status/2121313048820617645, approved as S-20261119-3"
 ---
 
 # Verify skill setup
@@ -97,9 +97,59 @@ Add an item only for a mistake that showed in 2 or more PRs and that a diff can 
 
 ## Step 7. Optional: use it every time
 
-After the user's yes:
-- Add one line to `CLAUDE.md`: "Run the verify skill before each commit. Write `Verified: <how>` (or `Verified: none`) in the commit message."
-- If the user wants it enforced, propose a hook that blocks a commit when the session has no verify run. Start the hook in a mode that only logs.
+Do each part only after the user's yes. Show each file before you write it.
+
+### 7a. A rule in CLAUDE.md
+
+Add one line to `CLAUDE.md`: "Run the verify skill before each commit. Write `Verified: <how>` (or `Verified: none`) in the commit message."
+
+### 7b. A Stop hook that runs the fast checks
+
+A Stop hook runs when Claude finishes a reply. On a failed check, it exits with code 2: Claude gets the hook's stderr and continues to fix the problem. Exit code 1 does not block, so Claude would finish with a failed check.
+
+1. Ask where the hook goes: `.claude/settings.json` (committed, for the whole team) or `.claude/settings.local.json` (only this user). Merge it into the hooks that are already there. Do not overwrite them.
+2. Write `.claude/hooks/verify-stop.sh` and make it executable. Put in only the fast checks from step 1 of the verify skill (build, lint, unit tests), not the full end-to-end drive. Keep them under about 60 seconds.
+3. Add the hook:
+   ```json
+   { "hooks": { "Stop": [ { "hooks": [ { "type": "command",
+     "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify-stop.sh", "timeout": 300 } ] } ] } }
+   ```
+4. Test it two times: once with a change that breaks a fast check (Claude must get the error and continue), and once on clean code (Claude must stop). Then undo the change.
+
+The script (replace the three placeholders with the real commands):
+
+```bash
+#!/usr/bin/env bash
+# Stop hook: run the fast checks of the verify skill when Claude finishes.
+# exit 0 = Claude stops. exit 2 = stderr goes to Claude and Claude continues.
+set -u
+input=$(cat)
+session=$(printf '%s' "$input" | sed -n 's/.*"session_id" *: *"\([^"]*\)".*/\1/p')
+cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+state="${TMPDIR:-/tmp}/verify-stop-${session:-nosession}"; mkdir -p "$state"
+# Skip when the files are the same as at the last pass (for example a reply with no change).
+hash=$( { git diff HEAD; git ls-files --others --exclude-standard; } 2>/dev/null | git hash-object --stdin)
+[ "$(cat "$state/pass" 2>/dev/null)" = "$hash" ] && exit 0
+if { <build> && <lint> && <unit tests>; } >"$state/last.log" 2>&1; then
+  echo "$hash" >"$state/pass"; echo 0 >"$state/rounds"; exit 0
+fi
+rounds=$(( $(cat "$state/rounds" 2>/dev/null || echo 0) + 1 ))
+if [ "$rounds" -ge 3 ]; then
+  echo 0 >"$state/rounds"
+  printf '{"systemMessage":"verify-stop: the fast checks still fail after 3 fix rounds. A person must look. Log: %s"}\n' "$state/last.log"
+  exit 0   # stop rule: do not block a fourth time
+fi
+echo "$rounds" >"$state/rounds"
+echo "verify-stop: fast checks failed (round $rounds of 3). Fix the cause. Do not change a check to make it pass." >&2
+tail -n 40 "$state/last.log" >&2
+exit 2
+```
+
+The hook counts the fix rounds, so it keeps the stop rule: at round 3 it does not block, and it tells the person.
+
+### 7c. A hook that blocks a commit with no verify run
+
+If the user wants this enforced, propose a hook that blocks a commit when the session has no verify run. Start this hook in a mode that only logs.
 
 ## Step 8. Suggest the next tests
 
@@ -110,4 +160,4 @@ Tell the user which tests would make the verify skill stronger:
 
 ## Done
 
-Report: the files written, the 3 test runs and their times, the result of the break test (step 5.4), and the optional parts that you did not do. Suggest that the user commits the files.
+Report: the files written, the 3 test runs and their times, the result of the break test (step 5.4), the result of the two Stop hook tests (step 7b.4) if you added the hook, and the optional parts that you did not do. Suggest that the user commits the files.
