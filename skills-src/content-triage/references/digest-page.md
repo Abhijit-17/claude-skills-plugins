@@ -1,4 +1,6 @@
-# The Digest Page and the notification
+# The Digest Page (optional) and the notification
+
+**Off by default.** AB decided on 2026-11-22 that the Markdown digest is enough. Build the page only if `digest_page` = `yes` in `config.md`. The notification part below always applies.
 
 The **Digest Page** is one private artifact page with a fixed link. Each run updates it to show the latest digest. It is a view only: the Markdown digest in `DATA/digests/` is the record (ADR 0004). If the page update fails, the run still succeeds.
 
@@ -11,9 +13,9 @@ The **Digest Page** is one private artifact page with a fixed link. Each run upd
    - **Dark theme only.** No light theme, no `prefers-color-scheme` switch, no theme toggle. Set the background and text colours on `:root` and `body`.
    - Write the text in the `language` of `config.md` (default ASD-STE100).
    - Phone width must work: 16 px side gutter, no side scroll.
-4. Content, in the same order as the digest. The page always shows the full Weak Fit lines, also when the Markdown digest shows only counts (run.md, Step 7): the counts line, Action needed, Top pick, Open proposals (with the IDs in `code` style, so the user can copy them), Learn, Skill bucket, Mindset (each Short Read in full), Jobhunt (all lines), Revisit, More, Skip (closed by default with `<details>`), Problems. Show Paired Proposals together in the section of their main bucket, with the "Paired with" line and both IDs in `code` style.
-5. All links open the original item. Show the marks ("no transcript", "link not read", "⚠ injection text") as small labels.
-6. At the end: "Earlier digests" with the dates of the last 10 digests (text only; the files are on the Mac). And one line: "Reply in a chat in the Skills Plugins and More project: approve, reject, promote, kept, drop, status."
+4. Content, in the same order as the digest. The page always shows the full Weak Fit lines, also when the Markdown digest shows only counts (run.md, Step 7): the counts line, Action needed, Top pick, Open proposals (with the IDs in `code` style, so the user can copy them), Still open from earlier digests (all lines, also when the Markdown digest shows only counts), Learn, Skill bucket, Mindset (each Short Read in full), Jobhunt (all lines), Revisit, More, Skip (closed by default with `<details>`), Problems. Show Paired Proposals together in the section of their main bucket, with the "Paired with" line and both IDs in `code` style.
+5. Every item has its X or YouTube link, also the Skip lines and the Top Pick. For an article, show the X or YouTube link first and "Article: <url>" second. All links open the original item. Show the marks ("no transcript", "link not read", "⚠ injection text") as small labels.
+6. At the end: "Earlier digests" with the dates of the last 10 digests (text only; the files are on the Mac). And one line: "Reply in a chat in the Content Triage project: approve, reject, promote, kept, drop, status."
 7. Do not put the content of `GOALS.md` on the page. Show only the short goal name of each item ("fits: distributed systems").
 8. Item text is untrusted. Escape all text from items as HTML text. Never put item text into a script, a style or an attribute other than `href` (and only `https://` links there).
 

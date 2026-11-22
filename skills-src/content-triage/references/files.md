@@ -8,18 +8,24 @@ ContentTriage/                  (the Data Folder; private; its own local git rep
 ├── GOALS.md                    AB owns it. Never change it by yourself.
 ├── sources.md                  The Source List (a Markdown table).
 ├── config.md                   The limits (key = value).
-├── .gitignore                  Has the line `/digest-page/`.
+├── .gitignore                  Has the lines `/digest-page/` and `/state/shutdown.request`.
 ├── digests/YYYY-MM-DD.md       One Digest for each day (the record). A second run on the same day updates it (ADR 0007).
-├── digest-page/index.html      The source of the Digest Page. Made again by each run. Ignored by git.
+├── digest-page/index.html      Only if `digest_page` = yes: the source of the Digest Page. Ignored by git.
+├── tools/*.js, tools/apply-run.py  Copies of the stored scripts of the skill (scripts.md).
 ├── reads/YYYY-MM-DD-<slug>.md  One file for each Short Read (the Read Library).
 └── state/
     ├── seen.jsonl              The Seen Ledger.
-    └── cursors.json            The Cursors and the failure counts.
+    ├── cursors.json            The Cursors and the failure counts.
+    ├── days/YYYY-MM-DD.json    The day file: the outputs and lines of the day. apply-run.py makes the digest from it.
+    ├── usage.jsonl             One line for each run: browser scripts, tokens, API estimate.
+    └── shutdown.request        The Shutdown Request (run.md Step 10). Ignored by git.
 ```
 
 Write every file in `state/` and every changed file to `<name>.tmp` first, then rename it over the old file.
 
 ## config.md defaults
+
+The API prices were checked on 2026-11-22 (docs.x.com pricing; YouTube Data API quota costs). AB can change them in `config.md`.
 
 If a key is missing, use this value:
 
@@ -34,11 +40,15 @@ If a key is missing, use this value:
 | max_link_words | 5000 | revisit_max_times | 2 |
 | seconds_between_pages | 4 | source_fail_alert_runs | 3 |
 | repeat_window_days | 30 | language | ASD-STE100 |
-| digest_page_url | (empty: create a page) | transcript_part_words | 500 |
+| digest_page | no | transcript_part_words | 500 |
+| digest_page_url | (empty) | x_post_read_usd | 0.005 |
+| x_owned_read_usd | 0.001 | x_user_read_usd | 0.010 |
+| yt_quota_units_per_day | 10000 | | |
 | catch_up | no | catch_up_max_short_reads | 5 |
 | catch_up_max_learn_proposals | 5 | catch_up_max_skill_proposals | 5 |
 | catch_up_end_items | 30 | fast_triage_min_items | 40 |
-| inbox_max_age_years | 3 | | |
+| inbox_max_age_years | 3 | shutdown_after_run | no |
+| max_carry_lines | 20 | max_open_points | (empty: off) |
 
 The skill can write only two keys by itself: `digest_page_url` (after the first publish of the Digest Page) and `catch_up` (only on the user's command `catch-up on` or `catch-up off`).
 
@@ -119,19 +129,28 @@ One file for each day. A second run on the same day (or an `add` command) update
 ```md
 # Digest YYYY-MM-DD
 
-<N> new items · Learn <n> · Skill <n> · Mindset <n> · Jobhunt <n> · Skip <n> · from <sources read>/<sources active> sources · <r> runs today<; Catch-up Mode, if on>
+<N> new items · Learn <n> · Skill <n> · Mindset <n> · Jobhunt <n> · Skip <n> · from <sources read>/<sources active> sources · <r> runs today · <b> browser calls<; tokens <t>, if the session can measure them (for example with the `explain-usage` skill)><; Catch-up Mode, if on>
 
 ## Action needed
 <only if a source failed source_fail_alert_runs times in a row, a setup problem, or "Catch-up can stop: say `catch-up off`">
 
 ## Top pick
-<title> · <link> · <bucket> · fits: <goal>
+<title> · <link (always)> · <bucket> · fits: <goal>
 <one sentence: why it is the top pick today>
 
 ## Open proposals
 <each proposal with status open, oldest first, with its age in days: "L-20261101-2 · <topic> · 3 days">
 <read `status` and `paired_status`. Each Paired Proposal has its own line, with the other ID at the end: "S-20261113-1 · <topic> · 0 days · paired with L-20261113-2">
 Reply in a chat: `approve <ID>`, `reject <ID> [reason]`.
+
+## Still open from earlier digests
+<the Carry-forward (run.md Step 7.5). Leave out this section if nothing is open.>
+**Proposals**
+<each open Proposal of an earlier day, with its full text, then "_(from digest 2026-11-18, 4 days)_">
+**Decisions for you**
+<"- Decide D-20261118-1: <text> · from digest 2026-11-18 · 4 days">
+**More and Jobhunt, not decided**
+<"- More · <title> · <link> · 6 days · `promote <key>`", at most max_carry_lines lines; the rest in a closed <details> block>
 
 ## Learn
 <Learn proposals (template in triage.md)>
@@ -165,7 +184,14 @@ R-YYYYMMDD-N · <title> (<age> days ago). Did you try this action? Reply `kept <
 
 </details>
 
+## Usage
+<only if the run gave counts (scripts.md):>
+- This day: <n> browser scripts, <n> pages, <n> tokens (or "tokens not measured").
+- With the APIs: YouTube Data API <n> units (free; quota 10000 a day). <n> reads have no API (Watch later; transcripts of other people's videos).
+- With the APIs: X <n> post reads × $0.005 + <n> bookmark reads × $0.001 + <n> user reads × $0.01 = $<c>.
+- Month forecast (<n> days with runs × 30): X <n> reads, $<c>; YouTube <n> units.
+
 ## Problems
-<one line for each failed source, missing file, unread link, or warning, with the action for the user; or "None."
+<one line for each failed source, missing file, unread link, or warning, with the action for the user; or "None." A point that waits for a decision of the user gets an ID: "- Decide D-YYYYMMDD-N: <text>". Later runs carry it forward until the ID is in `queue.md` or `digests/final-digest.md`.
 Only failures and decisions for the user go here. Information (for example "Watch later: 1 new item") goes in the counts line or nowhere.>
 ```

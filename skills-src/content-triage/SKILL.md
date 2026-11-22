@@ -2,7 +2,7 @@
 name: content-triage
 description: Watches the user's short list of YouTube channels and X accounts, plus the X Bookmarks and YouTube Watch later inboxes, and sorts each new item into one main bucket (Learn, Skill, Mindset, Jobhunt, Skip) against the user's goals file. An item that fits both Learn and Skill well gets two proposals. Writes a digest with short reads and proposals that wait for approval. Use when the user says "content-triage" or "triage", asks to run the triage now, gives a triage command (setup, run now, add, approve, reject, promote, catch-up, kept, drop, status) with an ID such as L-20261104-1, S-20261104-2 or R-20261104-1, or when a scheduled task calls this skill.
 metadata:
-  build: "2026-11-17.1"
+  build: "2026-11-22.1"
 ---
 
 # Content triage
@@ -29,14 +29,14 @@ The words in **bold** have one fixed meaning. They are defined in the design glo
    - Local Claude Code: usually `~/Downloads/WORKSPACE/ContentTriage`.
    - If you cannot find it: in a live chat, ask the user where it is or run `setup`. In a scheduled run, stop and report "Data Folder not found" (see Step 3 of [references/run.md](references/run.md)).
 2. Find the courses: the folder `LEARNING/` (usually `~/Downloads/LEARNING`, or `$HOME/mnt/LEARNING` in the device shell). If it is missing, continue: all Learn proposals are then **New-Course Proposals**, and the digest notes "LEARNING folder not linked".
-3. For a run, you need the built-in browser of the Claude desktop app. Load the `built-in-browser` skill before its first step. (The browser tools are named `mcp__remote-devices__Claude_Browser__*` or `mcp__Claude_Browser__*`.) If the browser is not reachable, the run fails with a clear message (see [references/run.md](references/run.md)).
+3. At the start of each session, open the built-in browser: load the `built-in-browser` skill, open a new tab, then call `browser.show()`, so the Browser pane is visible (AB, 2026-11-19). A run needs the built-in browser of the Claude desktop app. (The browser tools are named `mcp__remote-devices__Claude_Browser__*` or `mcp__Claude_Browser__*`.) If the browser is not reachable, the run fails with a clear message (see [references/run.md](references/run.md)).
 
 ## Commands
 
 | Command | What to do | Details |
 |---|---|---|
 | `setup` | First time only. Check or create the **Data Folder**, its git repo, the `.gitignore` line, the drafts, and the browser sign-ins. | [references/commands.md](references/commands.md) |
-| `run now` | One **Triage Run**: read, triage, write the **Digest**, update the **Digest Page**. This is the command of the **Scheduled Task**. Also `run now bookmarks`, `run now watch-later`, and the option `all`. | [references/run.md](references/run.md) |
+| `run now` | One **Triage Run**: read, triage, write the **Digest** (Markdown). The stored scripts do the reads and the writes ([references/scripts.md](references/scripts.md)). This is the command of the **Scheduled Task**. Also `run now bookmarks`, `run now watch-later`, and the option `all`. A **Run Block** in `queue.md` stops it. | [references/run.md](references/run.md) |
 | `add <url> [...]` | Triage the links that the user gives in the chat (`from` = `chat`). | [references/commands.md](references/commands.md) |
 | `approve <ID>` / `reject <ID> [reason]` | Act on a **Proposal** (`L-...` or `S-...`). Several IDs or "all Learn from this week" are allowed. Each ID acts on one Proposal only, also for **Paired Proposals**. | [references/commands.md](references/commands.md) |
 | `promote <item>` | Make a **Weak Fit** item (`yt:...` or `x:...`) into a full item: a Short Read or a Proposal. A Weak Fit item gets one output. A "More" item that passes the test for **Paired Proposals** gets both. | [references/commands.md](references/commands.md) |
@@ -53,5 +53,6 @@ If the user says only "content-triage" or "triage" with no command, show `status
 - [references/reading.md](references/reading.md): how to read YouTube and X with the browser, and the limits.
 - [references/triage.md](references/triage.md): the **Fit Score**, the buckets, and the templates for Short Reads and Proposals.
 - [references/files.md](references/files.md): the formats of the Seen Ledger, the cursors, the digest and the read files.
-- [references/digest-page.md](references/digest-page.md): the **Digest Page** (artifact) and the notification.
+- [references/scripts.md](references/scripts.md): the stored scripts (browser collect scripts and `apply-run.py`), the results file and the usage report. This is the default method.
+- [references/digest-page.md](references/digest-page.md): the notification, and the optional **Digest Page** (off by default since 2026-11-22).
 - [references/commands.md](references/commands.md): `setup`, `approve`, `reject`, `promote`, `kept`, `drop`, `status`.

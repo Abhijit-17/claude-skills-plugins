@@ -50,6 +50,18 @@ _Avoid_: Backlog mode, no-limit mode
 A two-step triage for a run with many new items. Step A gives a first Fit Score from the title or the start of the text. Step B reads in full only the items with a first score of 2 or more.
 _Avoid_: Quick scan, skim
 
+**Run Block**:
+A section "RUN BLOCK" in `ContentTriage/queue.md`. While it is there, no Triage Run starts, also not a Scheduled Task run. AB adds it, or a run adds it when the open points pass `max_open_points`. AB removes it.
+_Avoid_: Pause, freeze, lock
+
+**Carry-forward**:
+The digest section "Still open from earlier digests". It repeats the open points of earlier digests that AB has not answered: open Proposals (full text), decisions (`D-YYYYMMDD-N`), and More and Jobhunt items. AB reads only one digest each day.
+_Avoid_: Backlog list, reminders
+
+**Shutdown Request**:
+The file `ContentTriage/state/shutdown.request`. A complete Scheduled Task run writes it when `shutdown_after_run` = `yes`. A watcher on the Mac then shuts the Mac down gracefully. The run never shuts down the Mac itself.
+_Avoid_: Shutdown command, power-off
+
 ### Buckets
 
 **Bucket**:

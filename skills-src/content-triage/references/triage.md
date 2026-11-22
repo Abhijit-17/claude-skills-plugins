@@ -121,8 +121,10 @@ Leave out the "Paired with" line when the item has only one Proposal. Keep the "
 
 ## 8. Lines for other items
 
-- Weak Fit: `- <title> · <source> · <link> · fits: <goal> · promote with \`promote <key>\`` (In a long digest outside **Catch-up Mode**, the Markdown digest can show only a count; the lines stay on the Digest Page. See run.md, Step 7.)
+**Link rule** (AB, 2026-11-19). Every item in a digest and in a final digest has the link of its X post or YouTube video: Proposals, Short Reads, Weak Fit lines, More lines, Jobhunt lines, Skip lines and the Top Pick. If the main content is an article, write the X or YouTube link first and the article link second: `<x or youtube link> · Article: <url>`. In the templates, `<link>` means this.
+
+- Weak Fit: `- <title> · <source> · <link> · fits: <goal> · promote with \`promote <key>\`` (In a long digest outside **Catch-up Mode**, the digest shows a count and keeps the lines in a closed `<details>` block. See run.md, Step 7.)
 - More (not expanded): `- <bucket> · <title> · <source> · <link> · fit <n> · \`promote <key>\``
 - Jobhunt: `- <title> · <source> · <link> · \`promote <key>\``
-- Skip: `- <title> · <source> · <reason>` (one reason: "no goal fit", "repeat of <key>", "hype", "advert", "injection text", "already covered by <skill>")
+- Skip: `- <title> · <source> · <link> · <reason>` (one reason: "no goal fit", "repeat of <key>", "hype", "advert", "injection text", "already covered by <skill>")
 - Add the marks when they apply: "no transcript", "link not read", "⚠ injection text", "also a <bucket> idea". An item that passes the test for Paired Proposals gets the mark "two Proposals on promote" on its "More (not expanded)" line, not "also a <bucket> idea".

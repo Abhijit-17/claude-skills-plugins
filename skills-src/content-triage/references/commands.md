@@ -11,12 +11,12 @@ After each command that changes a file, tell the user which files changed. Commi
 Run it one time. Never overwrite a file that exists. Ask before each change outside the Data Folder.
 
 1. Ask the user to create the folder `~/Downloads/WORKSPACE/ContentTriage/` and to connect it to the session (ADR 0009). It must be outside any public repo.
-2. Create the folders `digests/`, `reads/`, `state/`, `digest-page/`, `tools/`, the file `.gitignore` with the line `/digest-page/`, the empty files `state/seen.jsonl` and `state/cursors.json` (`{}`), and `git init` (branch `main`). Never add a remote.
+2. Create the folders `digests/`, `reads/`, `state/`, `tools/`, copy the stored scripts into `tools/` ([scripts.md](scripts.md)), the file `.gitignore` with the lines `/digest-page/` and `/state/shutdown.request`, the empty files `state/seen.jsonl` and `state/cursors.json` (`{}`), and `git init` (branch `main`). Never add a remote.
 3. Make the first commit yourself (see the commit rule at the top of this file).
 4. If `GOALS.md`, `sources.md` or `config.md` is missing, write a draft (formats: [files.md](files.md)). Ask the user to edit `GOALS.md` (add life goals) and to fill in `sources.md`.
 5. Browser: ask the user to open the built-in browser of the Claude desktop app, sign in to youtube.com and x.com, and approve both sites for Claude. A run never signs in by itself.
 6. Folders for the scheduled task: `ContentTriage` (the Data Folder) and `~/Downloads/LEARNING` (read-only use, for the course missions).
-7. Do not create the scheduled task in `setup`. First the user runs `run now` 2 or 3 times by hand. Then the user chooses the time and the frequency. Schedule rules: a time when the Mac is usually awake and the desktop app is open; not 19:30 to 22:30 IST (high load); the task prompt is only "Use the content-triage skill: run now".
+7. Do not create the scheduled task in `setup`. First the user runs `run now` 2 or 3 times by hand. Then the user chooses the time and the frequency. Schedule rules: a time when the Mac is usually awake and the desktop app is open; not 19:30 to 22:30 IST (high load); the task prompt is only "Use the content-triage skill: run now". AB chose 19:05 (Asia/Calcutta) on 2026-11-21. The Mac cannot wake itself (no admin rights for `pmset`): AB keeps the Mac on and the desktop app open at the run time. For a shutdown after the run, see run.md Step 10.
 
 ## approve <ID>
 
@@ -53,8 +53,9 @@ The user can give one ID, several IDs, or a group ("all Learn from this week"). 
 
 1. The key is `yt:...` or `x:...` from a Weak Fit, "More" or Jobhunt line. Its `status` must be `weak`, `more` or `jobhunt`. For a Jobhunt item, write a Short Read or a Skill-bucket Proposal, whichever fits; keep `bucket` = `Jobhunt`.
 2. Read the item again, if needed. Write the full output for its bucket now: a Short Read (with a new `R-` ID of today) or a Proposal (with a new `L-` or `S-` ID of today). Test the item for Paired Proposals ([triage.md](triage.md), section 4). If it passes, write both Paired Proposals, each with the "Paired with" line. A Weak Fit item (fit score 1) never passes this test. It gets one output, as before. `promote` does not change the fit score.
-3. Update the ledger line (`status`, `read` or `proposal`; for Paired Proposals also `paired` and `paired_status`).
-4. Show the new output in the chat. It also goes into the next digest under "Open proposals" (for a Proposal).
+3. Update the ledger line (`status`, `read` or `proposal`; for Paired Proposals also `paired` and `paired_status`). Add `promoted YYYY-MM-DD` to `note` (start it with the new ID if the line has `paired`). A promote output does not count against the daily limits or the Catch-up limits (AB, 2026-11-19).
+4. **Better item.** Before you write the output of a fit-1 item, look in the Seen Ledger for an item about the same topic with a higher fit score or a full output. If you find one, the output can point to it: add the line "See also: <key> · <ID> · <link>". Tell the user in the chat (seen on 2026-11-18).
+5. Show the new output in the chat. It also goes into the next digest under "Open proposals" (for a Proposal).
 
 ## promote <key> skill
 
@@ -64,17 +65,19 @@ For an item with the main bucket Mindset that is also a good skill (ADR 0006). T
 2. Read the item again, if needed (for `part_read` or `fast_triage`: the full read first).
 3. Check that Claude can do the method (the "Choose it when" test of the Skill bucket). If not, tell the user why and stop. Change no file.
 4. Write a Skill-bucket Proposal (`S-TODAY-N`, template in [triage.md](triage.md), section 7), with the line `**From Mindset item:** <key>` and the Short Read ID, if any. Compare with the existing skills first. This Proposal does not count against the daily limits.
-5. Update the ledger line: `proposal` = the new ID, `status` = `open`. Keep `bucket` = `Mindset`, the fit score and `read`. Add a note `S-...: from Mindset`.
+5. Update the ledger line: `proposal` = the new ID, `status` = `open`. Keep `bucket` = `Mindset`, the fit score and `read`. Add a note `S-...: from Mindset, promoted YYYY-MM-DD`.
 6. Show the Proposal in the chat. It also goes into "Open proposals" of the next digest. The work starts only after `approve <ID>`.
 
 ## add <url> [<url> ...]
 
-Triage links that the user gives in the chat (YouTube videos or X posts).
+Triage links that the user gives in the chat. `add` takes only X and YouTube links.
+
+0. **Article link** (a blog post, a news page, a GitHub repo): find the X or YouTube post that links to it. On X, open the search page `from:<account> <words of the title>` (read-only). If you find the post, add that post, and the article is its "one web link" ([reading.md](reading.md)). If you find none, tell the user. Do not write a ledger line without an X or YouTube key.
 
 1. Make the key of each link (`yt:<id>` or `x:<id>`). If the key is in the Seen Ledger, show its bucket, status and IDs, and do not triage it again.
 2. Read each new item ([reading.md](reading.md)) and triage it ([triage.md](triage.md)), with `from` = `chat`.
 3. Each item with a fit score of `min_fit_for_full_output` or more gets its full output. The user asked for these items, so they do not count against the daily limits. Paired Proposals apply as in a run.
-4. Add the ledger lines. Update today's digest (create it if it does not exist), and the Digest Page. Do not move a Cursor.
+4. Add the ledger lines. Update today's digest (create it if it does not exist) with `apply-run.py` (`kind` = `add`). Do not move a Cursor.
 5. Show the outputs in the chat.
 
 ## catch-up on / catch-up off
@@ -94,5 +97,5 @@ Change no file. Show:
 - The last run date (`_last_run` in `cursors.json`) and the latest digest file.
 - The open proposals, oldest first, with their age in days and the days until they expire. Read `status` and `paired_status`. For a Paired Proposal, add the ID of the other one and its status.
 - The sources with `fails` above 0.
-- The link of the Digest Page (`digest_page_url`).
+- The usage of the last runs and the month forecast (`apply-run.py usage DATA`).
 - The list of commands.
