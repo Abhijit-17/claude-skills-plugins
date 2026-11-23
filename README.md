@@ -17,6 +17,7 @@ The Claude skills and tools that I use on Claude desktop, Claude cloud sessions,
 | `skills/retro-to-checks.zip` | My skill: after a mistake that a written rule did not prevent, turn the rule into a deterministic check (lint rule, pre-commit or commit-msg hook, CI step), prove that it fails and passes, and shorten the written rule. |
 | `skills/tech-adoption-spike.zip` | My skill: test a new library, framework or tool on my own code in a git worktree, and give a graded recommendation (adopt, wait or reject) with evidence. It never touches my branch and never pushes. |
 | `skills/whiteboard-defense.zip` | My skill: before a customer-facing change ships, ask me 8 hard questions (why this and not that, malicious actor, data structure, failure) with the code closed, record my answers and verdicts in one document, and list the parts to read before the release. |
+| `skills/invent-work.zip` | My skill: for a team with no roadmap, collect evidence from documents (postmortems, costs, toil, interviews, OKRs, notes), write candidate work items with a source quote each, rank them on two axes, warn about the loudest signal, and write one report. I decide. |
 | `skills-src/decompile-java-artifact/` | Source of the decompile skill. |
 | `skills-src/content-triage/`, `content-triage/` | Source of the content-triage skill, and its design glossary and ADRs. |
 | `install-rea-mac.sh` | Installs the REA server on a Mac for Claude Desktop and Claude Code. |
