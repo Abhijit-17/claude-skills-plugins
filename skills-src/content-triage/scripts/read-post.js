@@ -4,7 +4,7 @@
 // Start: await CT.readLinks([{key, url}], maxWords, withRefs) continue: await CT.readLinks()
 // withRefs = true (only for an item that gets a Learn or Skill Proposal): also list the links of the page,
 // one level, for the reference check (reading.md, "References of an item").
-// Output per post: POST|id|handle|parts|flags|links  then  TEXT|id|<text>
+// Output per post: POST|id|handle|parts|flags|links  then  TEXT|id|<text>   (links: `https://t.co/x <shown text or card title> ; ...`; open a t.co link to read the target)
 // Output per link: LINK|key|words|status  then  TEXT|key|<text>  then (withRefs) REF|key|url|anchor|context
 CT.readPosts = async function (list, maxChars) {
   CT.usage.scripts++;
@@ -12,6 +12,8 @@ CT.readPosts = async function (list, maxChars) {
   const C = CT.clean;
   await CT.loop('postState', list && list.map(p => ({ key: 'x:' + p.id, ...p })), async (p) => {
     await CT.go(`https://x.com/${p.h}/status/${p.id}`, 'article', 15000);
+    // A link card draws 1 to 2 s after the post text (build 2026-11-26.1: the card was missed before). Wait for it, at most 2.5 s.
+    try { await CT.tab.page.waitForFunction(() => !!document.querySelector('article a[href^="https://t.co/"]'), null, { timeout: 2500 }); } catch (e) {}
     const r = await CT.tab.page.evaluate((p) => {
       const arts = [...document.querySelectorAll('article')];
       const by = a => { const u = a.querySelector('[data-testid="User-Name"]'); return u ? u.innerText : ''; };
@@ -22,16 +24,17 @@ CT.readPosts = async function (list, maxChars) {
         const a = arts[i]; const tt = a.querySelector('[data-testid="tweetText"]');
         parts.push(tt ? tt.innerText : '');
         for (const l of a.querySelectorAll('a[href^="https://t.co/"], [data-testid="card.wrapper"] a[href]')) {
-          const u = l.getAttribute('href'); if (u && !links.includes(u)) links.push(u);
+          const u = l.getAttribute('href'); const x = (l.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+          if (u && !links.some(k => k[0] === u)) links.push([u, x]); else if (u && x.length > (links.find(k => k[0] === u)[1] || '').length) links.find(k => k[0] === u)[1] = x;
         }
       }
       let flags = '';
       if (!parts[0]) { flags += 'A'; const m = document.querySelector('main'); parts[0] = m ? m.innerText : ''; }
-      return { parts, links: links.slice(0, 4), flags };
+      return { parts, links: links.slice(0, 6), flags };
     }, p);
     if (!r) return [`x:${p.id}|FAIL|main post not found`];
     const text = C(r.parts.join(' // ')).slice(0, CT.postMax);
-    return [`POST|${p.id}|${p.h}|${r.parts.length}|${r.flags}|${r.links.join(' ')}`, `TEXT|${p.id}|${text}`];
+    return [`POST|${p.id}|${p.h}|${r.parts.length}|${r.flags}|${r.links.map(k => k[0] + ' ' + CT.clean(k[1])).join(' ; ')}`, `TEXT|${p.id}|${text}`];
   });
 };
 CT.readLinks = async function (list, maxWords, withRefs) {

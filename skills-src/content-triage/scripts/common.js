@@ -16,7 +16,18 @@ CT.open = async function () {
   return 'tab open, visible=' + (await browser.isVisible());
 };
 // waitForSelector fails when a page has more than one match: check in the page.
-CT.wait = async (sel, ms) => CT.tab.page.waitForFunction(s => !!document.querySelector(s), sel, { timeout: ms || 12000 });
+// A hidden pane does not draw YouTube pages until a small screenshot is taken (open defect of build 2026-11-22.1, fixed 2026-11-26,
+// live test on 2 videos: waitForFunction alone timed out, this loop worked). Poll in the page and take a 10 % screenshot every third poll.
+CT.wait = async (sel, ms) => {
+  const t0 = Date.now(); ms = ms || 12000; let n = 0;
+  while (Date.now() - t0 < ms) {
+    const ok = await CT.tab.page.evaluate(s => !!document.querySelector(s), sel);
+    if (ok) return true;
+    if (n++ % 3 === 0) { try { await CT.tab.screenshot({ scale: 0.1 }); } catch (e) {} }
+    await CT.tab.page.waitForTimeout(700);
+  }
+  throw new Error('wait timeout: ' + sel);
+};
 CT.go = async function (url, sel, ms) {
   CT.usage.pages++;
   await CT.tab.page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 });
