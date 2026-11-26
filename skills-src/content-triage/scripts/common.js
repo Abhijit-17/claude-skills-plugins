@@ -1,10 +1,10 @@
-// content-triage common.js, build 2026-11-22.1. ASD-STE100.
+// content-triage common.js, build 2026-11-26.1. ASD-STE100.
 // Paste this first in browser_repl, once per session, then: CT.tab = undefined; await CT.open().
 // A hidden Browser pane stops page drawing: CT.open() calls browser.show(). It opens one tab without
 // a page print (a print of a real page costs about 50,000 characters).
 // Read-only: the scripts only open pages, scroll, click to expand, and read.
 var CT = globalThis.CT || (globalThis.CT = {});
-CT.build = '2026-11-22.1';
+CT.build = '2026-11-26.1';
 CT.usage = CT.usage || { scripts: 0, pages: 0, fetches: 0 };
 CT.clean = s => String(s || '').replace(/[\r\n\t|]+/g, ' ').replace(/\s+/g, ' ').trim();
 CT.open = async function () {

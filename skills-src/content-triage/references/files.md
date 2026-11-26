@@ -38,6 +38,7 @@ If a key is missing, use this value:
 | digest_read_minutes | 10 | revisit_min_age_days | 14 |
 | max_posts_per_x_profile | 20 | revisit_max_age_days | 90 |
 | max_link_words | 5000 | revisit_max_times | 2 |
+| max_references_per_item | 3 | | |
 | seconds_between_pages | 4 | source_fail_alert_runs | 3 |
 | repeat_window_days | 30 | language | ASD-STE100 |
 | digest_page | no | transcript_part_words | 500 |
@@ -56,7 +57,7 @@ The skill can write only two keys by itself: `digest_page_url` (after the first 
 
 ## state/seen.jsonl (the Seen Ledger)
 
-One JSON object on each line. The key `id` is unique. Never remove a line. Change a line only to update `status`, `proposal`, `paired`, `paired_status`, or `note`.
+One JSON object on each line. The key `id` is unique. Never remove a line. Change a line only to update `status`, `proposal`, `paired`, `paired_status`, `refs`, `flags`, or `note`.
 
 ```json
 {"id":"yt:VIDEOID","url":"https://www.youtube.com/watch?v=VIDEOID","title":"...","source":"Martin Kleppmann","platform":"youtube","from":"source","first_seen":"2026-11-04","bucket":"Learn","fit":3,"goal":"distributed systems","proposal":"L-20261104-1","read":null,"status":"open","flags":["no_transcript"],"note":""}
@@ -79,7 +80,8 @@ An item with Paired Proposals is still one line. It has two more fields:
 | `paired_status` | Optional. `open`, `approved`, `rejected`, or `expired`: the status of the Proposal in `paired`. A missing field is null |
 | `read` | `R-...`, or null |
 | `status` | `done` (no further action), `open` (proposal waits), `approved`, `rejected`, `expired`, `backlog`, `jobhunt` (Jobhunt line, promotable), `weak` (Weak Fit, promotable), `more` (not expanded, promotable) |
-| `flags` | any of `no_transcript`, `link_not_read`, `injection`, `repeat`, `part_read` (only parts of a long transcript were read; see reading.md), `fast_triage` (scored from the title and the start of the text only; see run.md Step 6) |
+| `flags` | any of `no_transcript`, `link_not_read`, `injection`, `repeat`, `part_read` (only parts of a long transcript were read; see reading.md), `fast_triage` (scored from the title and the start of the text only; see run.md Step 6), `refs_not_read` (a link that the author relies on was not read; see `refs`) |
+| `refs` | Optional. The reference check ([reading.md](reading.md), "References of an item"). A list of strings: `read: <url>` or `not read: <url> (<reason>)`. `[]` = no link is relied on. A missing field (older lines) = not checked. Only an item with a Learn or Skill-bucket Proposal has it |
 | `note` | free text, for example the reject reason, "repeat of yt:...", "also a Mindset idea" |
 
 A Short Read item has `status` = `done`. The read's own state (kept, dropped, revisits) is in its read file. After `promote <key> skill`, a Mindset item has both `read` and `proposal`; then `status` is the status of the Proposal (ADR 0006).

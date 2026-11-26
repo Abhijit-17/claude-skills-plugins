@@ -112,6 +112,10 @@ _Avoid_: Settings, options
 
 ### Outputs
 
+**Reference Check**:
+The step before a Learn or Skill-bucket Proposal. It reads the links that the author of an item relies on (one level deep, read-only, a maximum of `max_references_per_item`), and records which were read and which were not (`refs` in the Seen Ledger, the line `References:` in the Proposal). A Short Read does not get it (ADR 0011).
+_Avoid_: Link crawl, deep read
+
 **Short Read**:
 The output for a Mindset bucket item: about 150 to 300 words with the idea, why it matters to AB's goals, and one small action to try. A run writes it with no approval.
 _Avoid_: Summary, note, article, nugget

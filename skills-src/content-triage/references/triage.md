@@ -93,10 +93,13 @@ Template:
 **Source:** <name> · <link> · <length, for example "1 h 40 min video" or "4,000-word article"> · fits: <goal>
 **Why:** <1 to 2 sentences: what the user can do after this study.>
 **Size:** <estimate, for example "about 3 lessons">
+**References:** <"none relied on" | "read: <url>; ..." | "not read: <url> (<reason>); ...">
 **On approve:** <"Add as a source to <course>/SOURCES.md" | "Start teach-from-source for a new course with this as the first source">
 ```
 
 Leave out the "Paired with" line when the item has only one Proposal.
+
+The `References:` line comes from the reference check ([reading.md](reading.md), "References of an item"). Write it in every Learn Proposal and every Skill-bucket Proposal. Do not write it for a Short Read.
 
 ## 7. Skill-bucket Proposal (fit 2 or more)
 
@@ -113,7 +116,8 @@ Template:
 **Source:** <name> · <link> · fits: <goal>
 **What it does:** <1 to 2 sentences.>
 **When to use it:** <one sentence: the trigger.>
-**Steps it takes from the source:** <3 to 6 short steps.>
+**References:** <"none relied on" | "read: <url>; ..." | "not read: <url> (<reason>); ...">
+**Steps it takes from the source:** <3 to 6 short steps. Say which steps come from a reference.>
 **Similar skill:** <none | <name>: how this is different>
 ```
 
@@ -127,4 +131,4 @@ Leave out the "Paired with" line when the item has only one Proposal. Keep the "
 - More (not expanded): `- <bucket> · <title> · <source> · <link> · fit <n> · \`promote <key>\``
 - Jobhunt: `- <title> · <source> · <link> · \`promote <key>\``
 - Skip: `- <title> · <source> · <link> · <reason>` (one reason: "no goal fit", "repeat of <key>", "hype", "advert", "injection text", "already covered by <skill>")
-- Add the marks when they apply: "no transcript", "link not read", "⚠ injection text", "also a <bucket> idea". An item that passes the test for Paired Proposals gets the mark "two Proposals on promote" on its "More (not expanded)" line, not "also a <bucket> idea".
+- Add the marks when they apply: "no transcript", "link not read", "reference not read" (a relied-on link of a Proposal was not read), "⚠ injection text", "also a <bucket> idea". An item that passes the test for Paired Proposals gets the mark "two Proposals on promote" on its "More (not expanded)" line, not "also a <bucket> idea".

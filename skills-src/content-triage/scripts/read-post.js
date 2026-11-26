@@ -1,9 +1,11 @@
-// content-triage read-post.js, build 2026-11-22.1. Needs common.js.
+// content-triage read-post.js, build 2026-11-26.1. Needs common.js.
 // Reads X post pages (a Thread: the author's own chain) and single web links.
 // Start: await CT.readPosts([{id, h}], maxChars)   continue: await CT.readPosts()
-// Start: await CT.readLinks([{key, url}], maxWords) continue: await CT.readLinks()
+// Start: await CT.readLinks([{key, url}], maxWords, withRefs) continue: await CT.readLinks()
+// withRefs = true (only for an item that gets a Learn or Skill Proposal): also list the links of the page,
+// one level, for the reference check (reading.md, "References of an item").
 // Output per post: POST|id|handle|parts|flags|links  then  TEXT|id|<text>
-// Output per link: LINK|key|words|status  then  TEXT|key|<text>
+// Output per link: LINK|key|words|status  then  TEXT|key|<text>  then (withRefs) REF|key|url|anchor|context
 CT.readPosts = async function (list, maxChars) {
   CT.usage.scripts++;
   if (list) CT.postMax = maxChars || 6000;
@@ -32,18 +34,32 @@ CT.readPosts = async function (list, maxChars) {
     return [`POST|${p.id}|${p.h}|${r.parts.length}|${r.flags}|${r.links.join(' ')}`, `TEXT|${p.id}|${text}`];
   });
 };
-CT.readLinks = async function (list, maxWords) {
+CT.readLinks = async function (list, maxWords, withRefs) {
   CT.usage.scripts++;
-  if (list) CT.linkMax = maxWords || 5000;
+  if (list) { CT.linkMax = maxWords || 5000; CT.linkRefs = !!withRefs; }
   await CT.loop('linkState', list, async (l) => {
     await CT.go(l.url);
-    const r = await CT.tab.page.evaluate(() => {
+    const r = await CT.tab.page.evaluate((withRefs) => {
       const el = document.querySelector('article') || document.querySelector('main') || document.body;
       const t = (el.innerText || '').slice(0, 60000);
       const wall = /subscribe to (continue|read)|sign in to (continue|read)|create a free account/i.test(t.slice(0, 3000));
-      return { t, wall };
-    });
+      const refs = [];
+      if (withRefs) {
+        const seen = new Set([location.href.split('#')[0]]);
+        const skip = /\/(share|intent|sharer|subscribe|signup|sign-up|login|privacy|terms|cookie)\b|^mailto:|facebook\.com\/sharer|linkedin\.com\/(share|sharing)|reddit\.com\/submit/i;
+        for (const a of el.querySelectorAll('a[href^="http"]')) {
+          const u = a.href.split('#')[0].replace(/[?&](utm_[a-z]+|ref|ref_src|s|si)=[^&]*/g, '').replace(/[?&]$/, '');
+          if (seen.has(u) || skip.test(u)) continue;
+          seen.add(u);
+          const p = a.closest('p, li, blockquote, td') || a.parentElement;
+          refs.push([u, (a.innerText || '').trim().slice(0, 50), (p ? p.innerText : '').trim().slice(0, 160)]);
+          if (refs.length >= 14) break;
+        }
+      }
+      return { t, wall, refs };
+    }, CT.linkRefs);
     const words = CT.clean(r.t).split(' ');
-    return [`LINK|${l.key}|${words.length}|${r.wall ? 'wall' : 'ok'}`, `TEXT|${l.key}|${words.slice(0, CT.linkMax).join(' ')}`];
+    return [`LINK|${l.key}|${words.length}|${r.wall ? 'wall' : 'ok'}`, `TEXT|${l.key}|${words.slice(0, CT.linkMax).join(' ')}`,
+      ...r.refs.map(x => `REF|${l.key}|${x[0]}|${CT.clean(x[1])}|${CT.clean(x[2])}`)];
   });
 };

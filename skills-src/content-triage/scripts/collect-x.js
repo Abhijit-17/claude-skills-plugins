@@ -1,4 +1,4 @@
-// content-triage collect-x.js, build 2026-11-22.1. Needs common.js.
+// content-triage collect-x.js, build 2026-11-26.1. Needs common.js.
 // Reads X profiles and the Bookmarks list with page loads and wheel scrolls.
 // Read-only. No JSON endpoints (dropped by AB on 2026-11-22, ADR 0010).
 // Start: await CT.xCollect({profiles:[{h,cursor}], bookmarks:{seen:[ids], max:50}|null, maxPosts:20})

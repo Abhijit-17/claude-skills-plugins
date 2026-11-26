@@ -15,7 +15,7 @@ Each file goes to <name>.tmp, then a rename. Python 3.8 or later, no packages.
 """
 import json, os, re, sys, glob, datetime as dt
 
-BUILD = '2026-11-22.1'
+BUILD = '2026-11-26.1'
 DEFAULTS = {
     'digest_read_minutes': 10, 'catch_up': 'no', 'proposal_expiry_days': 30,
     'max_carry_lines': 20, 'max_open_points': '', 'first_run_max_items_per_source': 10,
@@ -135,7 +135,7 @@ def apply(D, res, date):
         for k, v in (('first_seen', date), ('flags', []), ('note', ''), ('proposal', None), ('read', None), ('goal', None)):
             o.setdefault(k, v)
         L.append(o); byk[o['id']] = o
-    allowed = {'status', 'proposal', 'paired', 'paired_status', 'read', 'flags'}
+    allowed = {'status', 'proposal', 'paired', 'paired_status', 'read', 'flags', 'refs'}
     for u in res.get('updates', []):
         o = byk.get(u.get('id')) or die(f"update: {u.get('id')} is not in the Seen Ledger")
         bad = set(u.get('set', {})) - allowed

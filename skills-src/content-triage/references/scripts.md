@@ -30,7 +30,7 @@ At the start of a run: compare the `BUILD` line of `DATA/tools/apply-run.py` wit
 2. `browser_repl`: paste `common.js`, then `CT.tab = undefined; console.log(await CT.open());`.
 3. `browser_repl`: paste `collect-youtube.js`, then `await CT.ytCollect(<input.yt>)`. Output: `list|id|length|age|title`, `list|CURSOR|id`, `list|NO_DATA`.
 4. `browser_repl`: paste `collect-x.js`, then `await CT.xCollect(<input.x>)`. Repeat `await CT.xCollect()` while it prints `CONTINUE`. Output: `src|id|handle|time|flags|text`, `src|CURSOR|id`, `src|FAIL|reason`. Flags: `P` pinned, `R` repost, `T` Thread candidate, `Q` quote, `A` no post text (read the post page).
-5. **Fast Triage Step A** from these lines (run.md Step 5). Then, only for the items with a first score of 2 or more (and the `T` and `A` posts): paste `read-post.js` and `read-transcript.js`, and call `CT.readPosts([{id, h}], 6000)`, `CT.readLinks([{key, url}], <max_link_words>)` and `CT.transcripts([ids], <transcript_part_words>, false)`. For a full output, call `CT.transcripts([id], 0, true)` (full text).
+5. **Fast Triage Step A** from these lines (run.md Step 5). Then, only for the items with a first score of 2 or more (and the `T` and `A` posts): paste `read-post.js` and `read-transcript.js`, and call `CT.readPosts([{id, h}], 6000)`, `CT.readLinks([{key, url}], <max_link_words>)` (add `true` as a third argument for an item that gets a Learn or Skill-bucket Proposal: the output then has `REF|key|url|anchor|context` lines for the reference check) and `CT.transcripts([ids], <transcript_part_words>, false)`. For a full output, call `CT.transcripts([id], 0, true)` (full text).
 6. Triage (run.md Step 6). Write the outputs (run.md Step 7: templates, link check, ASD-STE100 check).
 7. Write the results file with the device shell to `$HOME/ct-results.json` (outside the Data Folder: it is not a record). Then run `python3 DATA/tools/apply-run.py apply DATA $HOME/ct-results.json`. The script stops with an error, and writes nothing, if a key is not an X or YouTube key, an item is already in the ledger, or an ID is used already.
 8. Commit (run.md Step 8, item 4).
@@ -59,7 +59,7 @@ At the start of a run: compare the `BUILD` line of `DATA/tools/apply-run.py` wit
 }
 ```
 
-- `items` are new ledger lines (format: [files.md](files.md)). `updates` can change only `status`, `proposal`, `paired`, `paired_status`, `read` and `flags`, and add a `note`.
+- `items` are new ledger lines (format: [files.md](files.md)); an item with a Learn or Skill-bucket Proposal also has `refs`. `updates` can change only `status`, `proposal`, `paired`, `paired_status`, `read`, `flags` and `refs`, and add a `note`.
 - `decide` lines get the IDs `D-YYYYMMDD-N` from the script.
 - `top_pick` is for the full day. Give it again in a second run of the same day only if it changes.
 

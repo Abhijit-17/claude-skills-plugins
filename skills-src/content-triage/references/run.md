@@ -84,6 +84,7 @@ Then apply the limits of `config.md`:
 ## Step 7. Write the outputs
 
 0. For each item with a full output and the flag `part_read`: read the full transcript first ([reading.md](reading.md), "How much to read").
+0a. **Reference check** for each item that will get a Learn or Skill-bucket Proposal ([reading.md](reading.md), "References of an item"): read the links that the author relies on, one level, before you write the Proposal. Write `refs` and the flag `refs_not_read` in the results file. Count the pages in the usage counts.
 1. For each Short Read: write `DATA/reads/YYYY-MM-DD-<slug>.md` (format: [files.md](files.md)), with the ID `R-TODAY-N`.
 2. For each Proposal: give the ID `L-TODAY-N` or `S-TODAY-N`, and write it in the digest. For an item with Paired Proposals, give one `L-` ID and one `S-` ID. Write the "Paired with" line in both ([triage.md](triage.md), sections 6 and 7). Write both in the digest section of the main bucket.
 3. **Revisit:** if this is the first run on or after a Monday (that is, no run since the latest Monday wrote a Revisit), choose one older read. It must be `revisit_min_age_days` to `revisit_max_age_days` old, not `kept`, not `dropped`, and shown fewer than `revisit_max_times`. Increase its `revisit_count`.

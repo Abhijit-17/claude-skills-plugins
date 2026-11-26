@@ -1,4 +1,4 @@
-// content-triage collect-youtube.js, build 2026-11-22.1. Needs common.js.
+// content-triage collect-youtube.js, build 2026-11-26.1. Needs common.js.
 // One script reads all YouTube lists with same-origin GET fetch (the sign-in
 // is sent, so Watch later works). It returns only the new videos.
 // Input: {lists:{name:url}, cursors:{name:id|null}, seen:[ids], firstMax:10}
