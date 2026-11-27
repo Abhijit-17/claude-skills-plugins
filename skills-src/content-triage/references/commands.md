@@ -23,7 +23,7 @@ Run it one time. Never overwrite a file that exists. Ask before each change outs
 The user can give one ID, several IDs, or a group ("all Learn from this week"). For a group, list the IDs that you will act on and get a yes first. A group acts only on the IDs that match it. It never adds the other Paired Proposal.
 
 1. Find the ID in the Seen Ledger. It is in `proposal` or in `paired`. Take the matching status: `status` for `proposal`, `paired_status` for `paired`. If that status is not `open`, tell the user the status and stop (an expired proposal can be approved again only if the user says so).
-2. Read the proposal in its digest.
+2. Read the proposal in its digest. If the ledger line has the flag `part_read`, read the full transcript first (a small-model subagent, run.md Step 7.0) and check the proposal against it.
 3. Act on it:
 
 **Add-to-Course Proposal (`L-...`, "Add to course")**

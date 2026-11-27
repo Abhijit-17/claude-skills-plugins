@@ -2,7 +2,7 @@
 
 A **Triage Run** is often unattended (a **Scheduled Task**). Do not ask questions during a run. If something is not clear, take the safe choice, write it in the **Problems Section**, and continue.
 
-**Default method (build 2026-11-22.1):** do Steps 4, 5, 7 and 8 with the stored scripts in [scripts.md](scripts.md). The text of the steps below stays the rule set: the scripts follow it, and it is the fallback when a script fails.
+**Default method (build 2026-11-27.1; scripts since 2026-11-22.1):** do Steps 4, 5, 7 and 8 with the stored scripts in [scripts.md](scripts.md). The text of the steps below stays the rule set: the scripts follow it, and it is the fallback when a script fails.
 
 `DATA` below means the **Data Folder**. `TODAY` means the run date in the user's time zone, as `YYYYMMDD` (IDs) or `YYYY-MM-DD` (files).
 
@@ -83,7 +83,7 @@ Then apply the limits of `config.md`:
 
 ## Step 7. Write the outputs
 
-0. For each item with a full output and the flag `part_read`: read the full transcript first ([reading.md](reading.md), "How much to read").
+0. For each item with a full output and the flag `part_read`: read the full transcript first ([reading.md](reading.md), "How much to read"). Do not skip this step. To save tokens, give the full reads to one subagent on a small model (for example Haiku): it calls `CT.transcripts([id], 0, true)` and `CT.more()` in the same browser context, one video at a time, and returns only short notes (claim check and 3 to 5 key points; build 2026-11-22.2, AB 2026-11-22). Then remove the flag `part_read`. If a transcript is cut (the text stops in the middle of a sentence), keep the flag and say so in the output.
 0a. **Reference check** for each item that will get a Learn or Skill-bucket Proposal ([reading.md](reading.md), "References of an item"): read the links that the author relies on, one level, before you write the Proposal. Write `refs` and the flag `refs_not_read` in the results file. Count the pages in the usage counts.
 1. For each Short Read: write `DATA/reads/YYYY-MM-DD-<slug>.md` (format: [files.md](files.md)), with the ID `R-TODAY-N`.
 2. For each Proposal: give the ID `L-TODAY-N` or `S-TODAY-N`, and write it in the digest. For an item with Paired Proposals, give one `L-` ID and one `S-` ID. Write the "Paired with" line in both ([triage.md](triage.md), sections 6 and 7). Write both in the digest section of the main bucket.

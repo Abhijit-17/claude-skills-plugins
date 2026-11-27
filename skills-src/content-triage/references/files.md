@@ -195,5 +195,5 @@ R-YYYYMMDD-N · <title> (<age> days ago). Did you try this action? Reply `kept <
 
 ## Problems
 <one line for each failed source, missing file, unread link, or warning, with the action for the user; or "None." A point that waits for a decision of the user gets an ID: "- Decide D-YYYYMMDD-N: <text>". Later runs carry it forward until the ID is in `queue.md` or `digests/final-digest.md`.
-Only failures and decisions for the user go here. Information (for example "Watch later: 1 new item") goes in the counts line or nowhere.>
+Only failures and decisions for the user go here. Information (for example "Watch later: 1 new item", or "No Revisit: no read is old enough") goes in the counts line or nowhere (AB, 2026-11-22).>
 ```

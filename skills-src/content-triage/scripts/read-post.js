@@ -1,4 +1,4 @@
-// content-triage read-post.js, build 2026-11-26.1. Needs common.js.
+// content-triage read-post.js, build 2026-11-27.1. Needs common.js.
 // Reads X post pages (a Thread: the author's own chain) and single web links.
 // Start: await CT.readPosts([{id, h}], maxChars)   continue: await CT.readPosts()
 // Start: await CT.readLinks([{key, url}], maxWords, withRefs) continue: await CT.readLinks()
@@ -12,8 +12,10 @@ CT.readPosts = async function (list, maxChars) {
   const C = CT.clean;
   await CT.loop('postState', list && list.map(p => ({ key: 'x:' + p.id, ...p })), async (p) => {
     await CT.go(`https://x.com/${p.h}/status/${p.id}`, 'article', 15000);
-    // A link card draws 1 to 2 s after the post text (build 2026-11-26.1: the card was missed before). Wait for it, at most 2.5 s.
-    try { await CT.tab.page.waitForFunction(() => !!document.querySelector('article a[href^="https://t.co/"]'), null, { timeout: 2500 }); } catch (e) {}
+    // A link card draws late (1 to 2 s after the post text), and a hidden pane does not draw it at all (builds
+    // 2026-11-22.2 and 2026-11-26.1). Take one small screenshot, then wait at most 2.5 s for a t.co or card link.
+    await CT.shot();
+    try { await CT.tab.page.waitForFunction(() => !!document.querySelector('article a[href^="https://t.co/"], article [data-testid="card.wrapper"] a[href]'), null, { timeout: 2500 }); } catch (e) {}
     const r = await CT.tab.page.evaluate((p) => {
       const arts = [...document.querySelectorAll('article')];
       const by = a => { const u = a.querySelector('[data-testid="User-Name"]'); return u ? u.innerText : ''; };
@@ -23,9 +25,15 @@ CT.readPosts = async function (list, maxChars) {
       for (; i < arts.length && by(arts[i]).toLowerCase().includes('@' + p.h.toLowerCase()); i++) {
         const a = arts[i]; const tt = a.querySelector('[data-testid="tweetText"]');
         parts.push(tt ? tt.innerText : '');
-        for (const l of a.querySelectorAll('a[href^="https://t.co/"], [data-testid="card.wrapper"] a[href]')) {
-          const u = l.getAttribute('href'); const x = (l.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 90);
-          if (u && !links.some(k => k[0] === u)) links.push([u, x]); else if (u && x.length > (links.find(k => k[0] === u)[1] || '').length) links.find(k => k[0] === u)[1] = x;
+        // Take each link that leaves x.com (build 2026-11-22.2: X shows link cards in more than one form) and each link of
+        // a card. Keep the shown text or the card title (build 2026-11-26.1: the reference check uses it).
+        for (const l of a.querySelectorAll('a[href]')) {
+          const u = l.href || '';
+          if (!/^https?:/.test(u)) continue;
+          if (/^https?:\/\/(www\.)?(x|twitter)\.com\//.test(u) && !l.closest('[data-testid="card.wrapper"]')) continue;
+          const x = (l.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+          const k = links.find(k => k[0] === u);
+          if (!k) links.push([u, x]); else if (x.length > k[1].length) k[1] = x;
         }
       }
       let flags = '';

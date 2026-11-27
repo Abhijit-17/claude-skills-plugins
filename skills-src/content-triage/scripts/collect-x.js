@@ -1,9 +1,9 @@
-// content-triage collect-x.js, build 2026-11-26.1. Needs common.js.
+// content-triage collect-x.js, build 2026-11-27.1. Needs common.js.
 // Reads X profiles and the Bookmarks list with page loads and wheel scrolls.
 // Read-only. No JSON endpoints (dropped by AB on 2026-11-22, ADR 0010).
 // Start: await CT.xCollect({profiles:[{h,cursor}], bookmarks:{seen:[ids], max:50}|null, maxPosts:20})
 // Continue after CONTINUE: await CT.xCollect()
-// Output: src|id|handle|iso|flags|text   src|CURSOR|id   src|FAIL|reason
+// Output: src|id|handle|iso|flags|text   src|CURSOR|id   src|FAIL|reason   src|CHECK|reason
 // flags: P pinned, R repost, T thread candidate, Q quote, A no post text (an X Article or media only: read the post page)
 // Bookmarks: links follow as L:<url>. Tested on 2026-11-22: one profile 3 to 4 s, Bookmarks 3.5 s.
 CT.xRead = async function (full) {
@@ -16,8 +16,10 @@ CT.xRead = async function (full) {
       const tt = a.querySelector('[data-testid="tweetText"]');
       let text = tt ? tt.innerText : '';
       const links = [];
-      for (const l of a.querySelectorAll('a[href^="https://t.co/"], [data-testid="card.wrapper"] a[href]')) {
-        const u = l.getAttribute('href'); if (u && !links.includes(u)) links.push(u + ' ' + (l.textContent || '').slice(0, 60));
+      for (const l of a.querySelectorAll('a[href]')) {  // build 2026-11-22.2: each link that leaves x.com
+        const u = l.href || '';
+        if (!/^https?:/.test(u) || /^https?:\/\/(www\.)?(x|twitter)\.com\//.test(u)) continue;
+        if (!links.some(x => x.startsWith(u + ' '))) links.push(u + ' ' + (l.textContent || '').slice(0, 60));
       }
       let f = '';
       if (/Pinned/i.test(sc)) f += 'P';
@@ -31,7 +33,7 @@ CT.xRead = async function (full) {
   }, full);
 };
 CT.xOne = async function (src, url, stopFn, max, full) {
-  if (url) await CT.go(url, 'article', 12000).catch(async () => { await CT.go(url, 'article', 15000); });
+  if (url) await CT.go(url, 'article', 15000).catch(async () => { await CT.go(url, 'article', 15000); });
   const vp = (await CT.tab.page.viewportSize()) || { width: 800, height: 900 };
   const got = new Map(); let idle = 0, stop = false;
   for (let step = 0; step < 40 && idle < 3 && !stop; step++) {
@@ -43,7 +45,7 @@ CT.xOne = async function (src, url, stopFn, max, full) {
     }
     if (max && [...got.values()].filter(r => !/[PR]/.test(r.f)).length >= max) stop = true;
     idle = got.size === before ? idle + 1 : 0;
-    if (!stop) { await CT.tab.scroll(Math.round(vp.width / 2), Math.round(vp.height / 2), 'down', 10); await CT.tab.page.waitForTimeout(700); }
+    if (!stop) { await CT.scrollDown(vp, step === 0); await CT.tab.page.waitForTimeout(700); }
   }
   return [...got.values()];
 };
@@ -58,9 +60,9 @@ CT.xCollect = async function (job) {
   await CT.loop('xState', list, async (it) => {
     const out = [];
     if (it.bm) {
-      await CT.go('https://x.com/i/history', 'article', 15000);
+      await CT.go('https://x.com/i/history', 'article', 20000);
       const tab = CT.tab.page.getByRole('tab', { name: 'Bookmarks' });
-      if ((await tab.count()) && (await tab.getAttribute('aria-selected')) !== 'true') { await tab.click(); await CT.wait('article', 10000); }
+      if ((await tab.count()) && (await tab.getAttribute('aria-selected')) !== 'true') { await tab.click(); await CT.waitDraw('article', 10000); }
       const seen = new Set(it.bm.seen || []);
       const rows = await CT.xOne('bookmarks', null, r => seen.has(r.id), it.bm.max || 0, true);
       for (const r of rows) {
@@ -74,6 +76,9 @@ CT.xCollect = async function (job) {
     const rows = await CT.xOne(it.key, 'https://x.com/' + it.h, r => curN !== null && own(r) && BigInt(r.id) <= curN, J.maxPosts || 20, false);
     const mine = rows.filter(own).sort((a, b) => (BigInt(b.id) > BigInt(a.id) ? 1 : -1));
     if (mine[0]) out.push(`${it.key}|CURSOR|${mine[0].id}`);
+    // Build 2026-11-22.2: a profile with no new post is not a failure. But when the page showed
+    // fewer than 3 posts of the profile, the read may be incomplete: say so (CHECK line).
+    if (curN !== null && !mine.some(r => BigInt(r.id) > curN) && mine.length < 3) out.push(`${it.key}|CHECK|only ${mine.length} own posts on the page`);
     const fresh = mine.filter(r => curN === null || BigInt(r.id) > curN).slice(0, J.maxPosts || 20);
     // Thread candidates: the next older own post is less than 15 min older and looks like a continuation.
     for (let i = 0; i < fresh.length; i++) {
