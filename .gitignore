@@ -29,3 +29,5 @@ __pycache__/
 /skills-work/
 # Personal data of the content-triage skill: moved to ~/Downloads/WORKSPACE/ContentTriage on 2026-11-17 (ADR 0009). Keep this line as a guard.
 /content-triage/data/
+# Local deliverables of Claude sessions (zips, patches, review pages)
+/Claude outputs/
