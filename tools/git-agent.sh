@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # git-agent.sh: git helper for Claude sessions that work on AB's Mac
-# through the desktop VM (device shell). Build 2026-11-17.1. ASD-STE100.
+# through the desktop VM (device shell). Build 2026-12-11.1. ASD-STE100.
+# It must run on bash 3.2 (macOS /bin/bash) and on bash 4 or later (VM).
 #
 # Why: in the VM, git can delete its own lock and temp files only when
 # AB gave delete permission for the folder in this session. Without it,
@@ -57,7 +58,8 @@ case "$cmd" in
     clean >/dev/null
     if [ $# -gt 0 ]; then git add -- "$@" 2>/dev/null || git add -- "$@"; else git add -A 2>/dev/null || git add -A; fi
     if git diff --cached --quiet; then echo "commit: nothing to commit"; clean; exit 0; fi
-    mapfile -t extra < <(ident)
+    extra=()
+    while IFS= read -r line; do extra+=("$line"); done < <(ident)
     git "${extra[@]+"${extra[@]}"}" commit -q -m "$msg" 2>/dev/null || git "${extra[@]+"${extra[@]}"}" commit -q -m "$msg"
     echo "commit: $(g log --oneline -1)"
     clean ;;
