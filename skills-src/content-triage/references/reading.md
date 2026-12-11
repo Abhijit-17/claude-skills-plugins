@@ -94,14 +94,22 @@ For Watch later (the YouTube **Inbox**):
 
 Put several steps into one batch call. Keep the batch to 25 actions or less.
 
-**X post pages** (`/status/<id>`): wait until the page has an `article`, as for profiles (a post page can need 8 seconds or more). Find the main post by the author's handle: the `article` whose `[data-testid="User-Name"]` contains `@<handle>`. Do not take the first `/status/` link on the page: in a quote post with photos, the first links belong to the quoted post. An **X Article** (a long-form post) has no `[data-testid="tweetText"]`: read the text of the `main` element with the page-text tool (checked 2026-11-17).
+**The X page layout (checked 2026-12-11; X changed it before 2026-12-10).** The page has no `time` element and no `data-testid` attribute. Use these rules:
+- A **quoted post** is an `article` inside the `article` of the main post. Skip each `article` that is inside another `article` when you collect posts. Read it only as context of the main post.
+- A **post ID**: the first link `a[href="/<handle>/status/<id>"]` (exactly this form, no `/photo`, `/analytics` or `/history` at the end) of the article itself. Do not use a link inside the quoted article, or a link that contains the quoted article (it wraps the quote and points to the quoted post). The handle is in the same link.
+- The **time**: compute it from the post ID: `(id >> 22) + 1288834974657` ms since 1970. The date text of the link is not exact ("Nov 25").
+- The **post text**: the first `div[dir][lang]` of the article itself, cut to 150 characters for the list.
+- The **author**: the first profile link `a[href="/<handle>"]` of the article itself.
+- "Pinned" and "<name> reposted" are at the start of the text of the article. A paid post has a line "Ad": skip it.
+- The article text can contain script text that starts with `window.__xClientTextFormatters`. Remove it.
 
-For each `article`: the post ID is the number in its `a[href*="/status/"]` link that has a `time` element. The handle is in the same link. The time is the `datetime` of the `time` element. The text is the `[data-testid="tweetText"]` element, cut to 150 characters for the list.
+**X post pages** (`/status/<id>`): wait until the page has an `article`, as for profiles (a post page can need 8 seconds or more). Find the main post: the top-level `article` with a link to `/status/<id>` of the item (on the post page these are the `/history` and `/analytics` links; the date link is not there). If there is none, take the first top-level `article` whose author is `<handle>`. Do not take the first `/status/` link of the main article: on the post page it points to the quoted post. An **X Article** (a long-form post) has no `div[dir][lang]` text: read the text of the `main` element with the page-text tool.
 
 ### X: new posts of a source
 
 1. Open the profile link (`https://x.com/<handle>`). Use the scroll method.
 2. Skip the pinned post, unless it is new. Skip pure reposts of other accounts (the author did not write them). Keep quote posts: the quoted post is context only.
+   **0 own posts on all profiles** (build 2026-12-11.1): this is a read failure (a layout change or a sign-out), not a day with no new post. See run.md Step 4.
 3. Stop at the Cursor (the newest post ID that the last run saw), or after `max_posts_per_x_profile` posts. Post IDs grow with time, so a bigger ID is newer. The Cursor is reached only when you collect a post of the profile's own handle, not pinned and not a repost, with an ID equal to or smaller than the Cursor. An old pinned post or an old repost does not count.
 4. The new Cursor is the biggest post ID that you read.
 5. **Find the Threads in the list.** A **Thread** shows on the profile as separate posts of the same author. A post is a Thread candidate if:

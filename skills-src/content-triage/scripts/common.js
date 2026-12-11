@@ -1,4 +1,4 @@
-// content-triage common.js, build 2026-11-27.1. ASD-STE100.
+// content-triage common.js, build 2026-12-11.1. ASD-STE100.
 // Paste this first in browser_repl, once per session, then: CT.tab = undefined; await CT.open().
 // It opens one tab without a page print (a print of a real page costs about 50,000 characters).
 // Read-only: the scripts only open pages, scroll, click to expand, and read.
@@ -7,7 +7,7 @@
 // tab.scroll() refuses to act on a tab that has no fresh picture. CT.shot() takes a very small
 // screenshot (scale 0.1, few tokens): this makes the page draw and lets the wheel scroll act.
 var CT = globalThis.CT || (globalThis.CT = {});
-CT.build = '2026-11-27.1';
+CT.build = '2026-12-11.1';
 CT.usage = CT.usage || { scripts: 0, pages: 0, fetches: 0, shots: 0 };
 CT.clean = s => String(s || '').replace(/[\r\n\t|]+/g, ' ').replace(/\s+/g, ' ').trim();
 CT.open = async function () {
@@ -19,6 +19,8 @@ CT.open = async function () {
   CT.visible = await browser.isVisible();
   return 'tab open, visible=' + CT.visible;
 };
+// page.url() throws on a blank tab (found 2026-12-10). CT.url() gives '' then.
+CT.url = async function () { try { return await CT.tab.page.url(); } catch (e) { return ''; } };
 CT.shot = async function () { CT.usage.shots++; try { await CT.tab.screenshot({ scale: 0.1 }); } catch (e) {} };
 // waitForSelector fails when a page has more than one match: check in the page.
 CT.wait = async (sel, ms) => CT.tab.page.waitForFunction(s => !!document.querySelector(s), sel, { timeout: ms || 12000 });
@@ -62,11 +64,12 @@ CT.more = function (maxChars) {
 };
 // A resumable loop: run fn(item) for each item until the time budget ends.
 // Call again with no list to continue. Prints CONTINUE when work is left.
+// finish(out) (optional, build 2026-12-11.1) can change the lines once, when all items are done.
 // One browser_repl call stops after 45 s, and one item can take 15 s or more with a hidden pane.
 // So the budget is 22 s at most (build 2026-11-22.2; it was 36 s).
-CT.loop = async function (key, list, fn, budgetMs) {
+CT.loop = async function (key, list, fn, budgetMs, finish) {
   const t0 = Date.now(); budgetMs = Math.min(budgetMs || 22000, 22000);
-  if (list) CT[key] = { todo: list.slice(), out: [] };
+  if (list) CT[key] = { todo: list.slice(), out: [], finish };
   const st = CT[key];
   if (!st) { console.log(`NOTHING ${key}: no work left`); return; }
   while (st.todo.length && Date.now() - t0 < budgetMs) {
@@ -75,5 +78,5 @@ CT.loop = async function (key, list, fn, budgetMs) {
     catch (e) { st.out.push(`${it.key || it.id || it}|FAIL|${CT.clean(e.message).slice(0, 120)}`); }
   }
   if (st.todo.length) { console.log(`CONTINUE ${key}: ${st.todo.length} left, ${st.out.length} lines kept`); return; }
-  const out = st.out; CT[key] = null; CT.print(out);
+  const out = st.finish ? st.finish(st.out) : st.out; CT[key] = null; CT.print(out);
 };

@@ -1,11 +1,12 @@
-// content-triage collect-youtube.js, build 2026-11-27.1. Needs common.js.
+// content-triage collect-youtube.js, build 2026-12-11.1. Needs common.js.
 // One script reads all YouTube lists with same-origin GET fetch (the sign-in
 // is sent, so Watch later works). It returns only the new videos.
 // Input: {lists:{name:url}, cursors:{name:id|null}, seen:[ids], firstMax:10}
 // Output lines: name|id|length|age|title   name|CURSOR|id   name|NO_DATA
 CT.ytCollect = async function (input) {
   CT.usage.scripts++;
-  if (!/youtube\.com/.test(await CT.tab.page.url())) await CT.go('https://www.youtube.com/robots.txt');
+  if (!/youtube\.com/.test(await CT.url()))  // build 2026-12-11.1: a blank tab has no url
+    await CT.go('https://www.youtube.com/robots.txt');
   const out = await CT.tab.page.evaluate(async (inp) => {
     const seen = new Set(inp.seen || []);
     const txt = t => t ? (t.simpleText || (t.runs || []).map(r => r.text).join('')) : '';

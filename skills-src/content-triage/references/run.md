@@ -2,7 +2,7 @@
 
 A **Triage Run** is often unattended (a **Scheduled Task**). Do not ask questions during a run. If something is not clear, take the safe choice, write it in the **Problems Section**, and continue.
 
-**Default method (build 2026-11-27.1; scripts since 2026-11-22.1):** do Steps 4, 5, 7 and 8 with the stored scripts in [scripts.md](scripts.md). The text of the steps below stays the rule set: the scripts follow it, and it is the fallback when a script fails.
+**Default method (build 2026-12-11.1; scripts since 2026-11-22.1):** do Steps 4, 5, 7 and 8 with the stored scripts in [scripts.md](scripts.md). The text of the steps below stays the rule set: the scripts follow it, and it is the fallback when a script fails.
 
 `DATA` below means the **Data Folder**. `TODAY` means the run date in the user's time zone, as `YYYYMMDD` (IDs) or `YYYY-MM-DD` (files).
 
@@ -49,6 +49,7 @@ For each item that you find:
 - First run of an Inbox: take a maximum of `first_run_max_inbox_items` (not with the option `all`). The older items above the limit get a ledger line with `bucket` = null and `status` = `backlog`. Do not triage them.
 - **Old Inbox items.** An Inbox item older than `inbox_max_age_years` years gets a ledger line with `bucket` = null, `status` = `backlog`, and `note` = "older than <n> years". Do not triage it. For a video, use the age text ("7 years ago"). For an X post, use the post ID: the time in ms is `(id >> 22) + 1288834974657`.
 - If a source fails, write the cause in the Problems Section and continue with the next source. Do not move its Cursor.
+- **X read failure (`ALL_ZERO`, build 2026-12-11.1).** If `collect-x.js` prints `x|FAIL|ALL_ZERO`, the X read failed for all profiles (X changed its page layout, or the browser is signed out of X). Do not report "no new post". Do not move any X Cursor (`"ok": false` for each X source in the results file). Put this line at the top of the Problems Section and in Action needed: "X: 0 own posts on all profiles. The X page layout or the sign-in changed. Open the Skills Plugins project with a handoff." Write a handoff in `DATA/handoffs/`. Continue with YouTube. The run is not complete (Step 10): no Shutdown Request.
 
 ## Step 5. Get the content of each new item
 
@@ -120,6 +121,6 @@ The device shell works in a Linux VM. It cannot shut down macOS. A small watcher
 1. Write the file only when all of these are true:
    - `shutdown_after_run` = `yes` in `config.md` (default `no`).
    - This is a **Scheduled Task** run, not a run in a live chat. In a live chat, never write the file.
-   - The run is complete: no Run Block, the browser was reachable, the digest is written, the commit of Step 8 passed, and the usage report is in the digest.
+   - The run is complete: no Run Block, the browser was reachable, no `x|FAIL|ALL_ZERO` line (Step 4), the digest is written, the commit of Step 8 passed, and the usage report is in the digest.
 2. Write it as the last action of the run, with the device shell: `date > DATA/state/shutdown.request`. Do not commit it (`.gitignore` has `/state/shutdown.request`).
 3. Never call a shutdown command yourself. Say in the final message if you wrote the file.

@@ -15,7 +15,7 @@ Each file goes to <name>.tmp, then a rename. Python 3.8 or later, no packages.
 """
 import json, os, re, sys, glob, datetime as dt
 
-BUILD = '2026-11-27.1'
+BUILD = '2026-12-11.1'
 DEFAULTS = {
     'digest_read_minutes': 10, 'catch_up': 'no', 'proposal_expiry_days': 30,
     'max_carry_lines': 20, 'max_open_points': '', 'first_run_max_items_per_source': 10,
