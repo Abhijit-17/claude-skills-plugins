@@ -3,7 +3,7 @@ name: invent-work
 description: Find and rank candidate work items for a team that has no product roadmap (a platform, infrastructure or internal-tools team), from 11 signals in four directions (system, users, organization, industry). Use when the user plans a quarter, builds a team roadmap or backlog, asks "what should the team work on next", "what should we build", or "we have no roadmap", even if the user does not say "signals". Reads only the documents the user gives. Not for ordering a backlog that already exists, and not for turning a chosen item into a spec (use to-spec).
 license: MIT
 metadata:
-  build: "2026-11-23.1"
+  build: "2026-12-11.1"
   source: "x.com/VKazulkin/status/2121685849544724611 (essay by Sujith Jay Nair); first draft shown 2026-11-15; approved as content-triage Proposal S-20261119-1"
 ---
 
@@ -22,7 +22,7 @@ A team with no product manager has no roadmap that tells it what to build. The w
 
 ## Step 1. Ask for the inputs
 
-Ask for the documents that exist. Do not ask for the ones that do not: postmortems, cost reports, toil notes (manual work, on-call load), user feedback or interview notes, support tickets, OKRs, recent notes of the manager, migration status, the current design documents. List what you got and what you did not get.
+Ask which of these documents exist, and ask for each one that exists: postmortems, cost reports, toil notes (manual work, on-call load), user feedback or interview notes, support tickets, OKRs, recent notes of the manager, migration status, the current design documents. List what you got and what you did not get.
 
 Why: the quality of the items depends on the evidence. A missing direction must be visible, not hidden.
 

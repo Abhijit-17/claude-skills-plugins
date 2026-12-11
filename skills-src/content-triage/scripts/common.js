@@ -1,4 +1,4 @@
-// content-triage common.js, build 2026-12-11.1. ASD-STE100.
+// content-triage common.js, build 2026-12-11.2. ASD-STE100.
 // Paste this first in browser_repl, once per session, then: CT.tab = undefined; await CT.open().
 // It opens one tab without a page print (a print of a real page costs about 50,000 characters).
 // Read-only: the scripts only open pages, scroll, click to expand, and read.
@@ -7,7 +7,7 @@
 // tab.scroll() refuses to act on a tab that has no fresh picture. CT.shot() takes a very small
 // screenshot (scale 0.1, few tokens): this makes the page draw and lets the wheel scroll act.
 var CT = globalThis.CT || (globalThis.CT = {});
-CT.build = '2026-12-11.1';
+CT.build = '2026-12-11.2';
 CT.usage = CT.usage || { scripts: 0, pages: 0, fetches: 0, shots: 0 };
 CT.clean = s => String(s || '').replace(/[\r\n\t|]+/g, ' ').replace(/\s+/g, ' ').trim();
 CT.open = async function () {

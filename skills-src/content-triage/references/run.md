@@ -2,7 +2,7 @@
 
 A **Triage Run** is often unattended (a **Scheduled Task**). Do not ask questions during a run. If something is not clear, take the safe choice, write it in the **Problems Section**, and continue.
 
-**Default method (build 2026-12-11.1; scripts since 2026-11-22.1):** do Steps 4, 5, 7 and 8 with the stored scripts in [scripts.md](scripts.md). The text of the steps below stays the rule set: the scripts follow it, and it is the fallback when a script fails.
+**Default method (build 2026-12-11.2; scripts since 2026-11-22.1):** do Steps 4, 5, 7 and 8 with the stored scripts in [scripts.md](scripts.md). The text of the steps below stays the rule set: the scripts follow it, and it is the fallback when a script fails.
 
 `DATA` below means the **Data Folder**. `TODAY` means the run date in the user's time zone, as `YYYYMMDD` (IDs) or `YYYY-MM-DD` (files).
 

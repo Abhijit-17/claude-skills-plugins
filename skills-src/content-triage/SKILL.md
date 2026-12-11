@@ -2,14 +2,14 @@
 name: content-triage
 description: Watches the user's short list of YouTube channels and X accounts, plus the X Bookmarks and YouTube Watch later inboxes, and sorts each new item into one main bucket (Learn, Skill, Mindset, Jobhunt, Skip) against the user's goals file. An item that fits both Learn and Skill well gets two proposals. Writes a digest with short reads and proposals that wait for approval. Use when the user says "content-triage" or "triage", asks to run the triage now, gives a triage command (setup, run now, add, approve, reject, promote, catch-up, kept, drop, status) with an ID such as L-20261104-1, S-20261104-2 or R-20261104-1, or when a scheduled task calls this skill.
 metadata:
-  build: "2026-12-11.1"
+  build: "2026-12-11.2"
 ---
 
 # Content triage
 
 The user follows many people on YouTube and X. This skill reads their new items, scores each item against the user's goals, and puts it into exactly one main bucket. The user then reads one short digest, not hundreds of posts.
 
-The words in **bold** have one fixed meaning. They are defined in the design glossary (`content-triage/GLOSSARY.md` next to the **Data Folder**). Use these words, and only these words, in all output.
+The words in **bold** have one fixed meaning. They are defined in the design glossary (`content-triage/GLOSSARY.md` in the skills repo; a run does not read it, see Rule 3). Use these words, and only these words, in all output.
 
 ## Rules (from the design ADRs; do not break them)
 
@@ -24,7 +24,7 @@ The words in **bold** have one fixed meaning. They are defined in the design glo
 
 ## Step 0. Find the Data Folder and the tools
 
-1. Find the **Data Folder**: the folder `ContentTriage/` that has `GOALS.md`, `sources.md` and `config.md` (ADR 0009). Before 2026-11-17 it was `SkillsPlugins/content-triage/data/`; use that path only if `ContentTriage/` does not exist.
+1. Find the **Data Folder**: the folder `ContentTriage/` that has `GOALS.md`, `sources.md` and `config.md` (ADR 0009).
    - Cloud session linked to the user's Mac: use the device shell (`device_bash`). The folder is usually at `$HOME/mnt/ContentTriage`. Do all file work with that shell, so the user's copy stays current.
    - Local Claude Code: usually `~/Downloads/WORKSPACE/ContentTriage`.
    - If you cannot find it: in a live chat, ask the user where it is or run `setup`. In a scheduled run, stop and report "Data Folder not found" (see Step 3 of [references/run.md](references/run.md)).
@@ -54,5 +54,5 @@ If the user says only "content-triage" or "triage" with no command, show `status
 - [references/triage.md](references/triage.md): the **Fit Score**, the buckets, and the templates for Short Reads and Proposals.
 - [references/files.md](references/files.md): the formats of the Seen Ledger, the cursors, the digest and the read files.
 - [references/scripts.md](references/scripts.md): the stored scripts (browser collect scripts and `apply-run.py`), the results file and the usage report. This is the default method.
-- [references/digest-page.md](references/digest-page.md): the notification, and the optional **Digest Page** (off by default since 2026-11-22).
+- [references/digest-page.md](references/digest-page.md): the notification, and the optional **Digest Page** (off by default).
 - [references/commands.md](references/commands.md): `setup`, `approve`, `reject`, `promote`, `kept`, `drop`, `status`.

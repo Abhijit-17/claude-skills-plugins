@@ -1,4 +1,4 @@
-// content-triage read-post.js, build 2026-12-11.1. Needs common.js.
+// content-triage read-post.js, build 2026-12-11.2. Needs common.js.
 // Reads X post pages (a Thread: the author's own chain) and single web links.
 // Start: await CT.readPosts([{id, h}], maxChars)   continue: await CT.readPosts()
 // Start: await CT.readLinks([{key, url}], maxWords, withRefs) continue: await CT.readLinks()

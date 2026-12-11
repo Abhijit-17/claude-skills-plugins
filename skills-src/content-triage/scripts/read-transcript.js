@@ -1,4 +1,4 @@
-// content-triage read-transcript.js, build 2026-12-11.1. Needs common.js.
+// content-triage read-transcript.js, build 2026-12-11.2. Needs common.js.
 // Opens each video, opens the description, then "Show transcript" (two steps:
 // YouTube adds the button only after the description opens). The page cuts the
 // parts, so only the parts pass through the model.
