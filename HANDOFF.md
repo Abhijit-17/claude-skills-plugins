@@ -2,7 +2,7 @@
 Repo root: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins
 Mac: home
 Last agent: Claude
-Updated: 2026-12-11 20:25, IST (UTC+5:30)
+Updated: 2026-12-11 23:15, IST (UTC+5:30)
 Status: in progress
 
 ## Goal
@@ -10,6 +10,7 @@ Prompt audit (Anthropic claude-api skill, `prompt-audit`) of all SKILL.md files 
 
 ## State
 - Branch: main   Last code commit: `3490abf` prompt audit 2026-12-11 (pushed; `origin/main` = `3490abf`). This HANDOFF.md is in the checkpoint commit after it.
+- Side task, done: `tools/git-agent.sh` build 2026-12-11.1, commit `cf18ecd` (NOT pushed). Line 60 used `mapfile`, which macOS bash 3.2 does not have; a `while read` loop replaces it. Tested on /bin/bash 3.2; the VM (bash 4 or later) was not tested. The Data Folder copy is updated. Source of the task: /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-11-skillsplugins-git-agent-macos-bash.md
 - Done:
   - Audit of the 21 SKILL.md files that have a source in the repo (8 in `skills-src/`, 13 at their latest build in `skills-work/`). The repo has no CLAUDE.md of its own. `reverse-engineer-anything` was not audited (third-party, no source copy in the repo).
   - 6 hunks applied (AB approved all 6):
@@ -56,3 +57,4 @@ AB: for each of the 4 skills, compare the claude.ai copy with the old zip in its
 - 2026-12-11 19:40 Claude home: prompt audit report and proposed diff (6 hunks), then a second review (F1 rewrite corrected).
 - 2026-12-11 20:15 Claude home: 6 hunks applied, 4 zips rebuilt, commit `3490abf`, pushed.
 - 2026-12-11 20:25 Claude home: HANDOFF.md created (checkpoint).
+- 2026-12-11 23:15 Claude home (from the Content Triage session): git-agent.sh fixed for macOS bash 3.2, commit `cf18ecd`, not pushed.
