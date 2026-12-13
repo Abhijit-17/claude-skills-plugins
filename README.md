@@ -7,7 +7,7 @@ The Claude skills and tools that I use on Claude desktop, Claude cloud sessions,
 | Path | What it is |
 |---|---|
 | `skills/` | Skill zips. Upload in claude.ai: **Customize > Skills**. |
-| `skills/grill-with-docs.zip`, `grilling.zip`, `domain-modeling.zip`, `codebase-design.zip`, `improve-codebase-architecture.zip`, `two-axis-review.zip`, `pr.zip`, `handoff.zip` | Adapted Matt Pocock skills, build 2026-10-30.1; `domain-modeling` is build 2026-11-30.1 (upstream `2b7ab8c`). |
+| `skills/grill-with-docs.zip`, `grilling.zip`, `domain-modeling.zip`, `codebase-design.zip`, `improve-codebase-architecture.zip`, `two-axis-review.zip`, `pr.zip` | Adapted Matt Pocock skills, build 2026-10-30.1; `domain-modeling` is build 2026-11-30.1 (upstream `2b7ab8c`). |
 | `skills/tdd.zip`, `diagnosing-bugs.zip`, `to-spec.zip`, `to-tickets.zip`, `implement.zip` | Adapted Matt Pocock skills (build 2026-11-13.2; diagnosing-bugs 2026-12-11.1 adds a fact-and-hypothesis method; to-spec 2026-12-11.1; to-tickets 2026-11-30.2): test-first work, a diagnosis loop for bugs, and the flow from a discussion to a spec, to tickets, to code. The tracker is local Markdown in `.scratch/` by default. They use the 8 skills in the row above. |
 | `skills/decompile-java-artifact.zip` | My skill: decompile a deployed Java JAR or WAR into a repo, map it, scan it for risks, explain it. |
 | `skills/reverse-engineer-anything.zip` | The REA skill (from REA 6.8.0). It needs the REA server: see [INSTALL-REA.md](INSTALL-REA.md). |
@@ -17,6 +17,9 @@ The Claude skills and tools that I use on Claude desktop, Claude cloud sessions,
 | `skills/retro-to-checks.zip` | My skill: after a mistake that a written rule did not prevent, turn the rule into the strongest guard that fits (architecture, type, lint rule, test; ArchUnit or Spring Modulith for AGENTS.md rules), prove that it fails on the real past mistake and passes on the fix, make it a gate (CI, Stop hook), and shorten the written rule. |
 | `skills/tech-adoption-spike.zip` | My skill: test a new library, framework or tool on my own code in a git worktree, and give a graded recommendation (adopt, wait or reject) with evidence. It never touches my branch and never pushes. |
 | `skills/whiteboard-defense.zip` | My skill: before a customer-facing change ships, ask me 8 hard questions (why this and not that, malicious actor, data structure, failure) with the code closed, record my answers and verdicts in one document, and list the parts to read before the release. |
+| `skills/handoff.zip` | My skill (build 2026-12-13.1; it replaces Matt Pocock's handoff, agent-switch and task-handover-prompt): keep `HANDOFF.md` current after each step that changes files, close a session with a short handoff and a paste-ready Next prompt that works in any agent, hand work to another project as a dated work order, and turn a new task into one start prompt with "Done means" and stop rules. |
+| `codex-uploads/` | Zips for the Codex desktop app: `bundles/ab-skills-bundle.zip` (my skills, the same builds as `skills/`, without content-triage) and the Anthropic skills that I use there (Apache 2.0). |
+| `skills-src/handoff/`, `skills-src/retro-to-checks/`, and the other `skills-src/` folders | Sources of my skills. |
 | `skills/invent-work.zip` | My skill: for a team with no roadmap, collect evidence from documents (postmortems, costs, toil, interviews, OKRs, notes), write candidate work items with a source quote each, rank them on two axes, warn about the loudest signal, and write one report. I decide. |
 | `skills-src/decompile-java-artifact/` | Source of the decompile skill. |
 | `skills-src/content-triage/`, `content-triage/` | Source of the content-triage skill, and its design glossary and ADRs. |

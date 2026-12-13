@@ -1,60 +1,58 @@
 # HANDOFF
-Repo root: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins
-Mac: home
-Last agent: Claude
-Updated: 2026-12-11 23:15, IST (UTC+5:30)
+Folder: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins
+Machine: home Mac
+Last agent: Claude (claude.ai Project chat "Skills Plugins and More", Mac folder connected)
+Updated: 2026-12-13 16:30, IST (UTC+5:30)
 Status: in progress
 
 ## Goal
-Prompt audit (Anthropic claude-api skill, `prompt-audit`) of all SKILL.md files in this repo, then apply the approved hunks, rebuild the zips, and push. Target model: Claude Opus 5.5.
+Do the 9 parts of /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-all.md in order, one at a time. For each part: read its handoff, compare with the installed skills (managed-skills.md), show AB the risky needs and the draft or diff before saving, commit after each part. AB uploads each zip to claude.ai himself.
+Done means: all 9 parts are built (or decided against by AB), committed, pushed with AB's yes, and recorded in the 3 copies of managed-skills.md.
 
 ## State
-- Branch: main   Last code commit: `3490abf` prompt audit 2026-12-11 (pushed; `origin/main` = `3490abf`). This HANDOFF.md is in the checkpoint commit after it.
-- Side task, done: `tools/git-agent.sh` build 2026-12-11.1, commit `cf18ecd` (pushed 2026-12-11). Line 60 used `mapfile`, which macOS bash 3.2 does not have; a `while read` loop replaces it. Tested on /bin/bash 3.2; the VM (bash 4 or later) was not tested. The Data Folder copy is updated. Source of the task: /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-11-skillsplugins-git-agent-macos-bash.md
-- Done:
-  - Audit of the 21 SKILL.md files that have a source in the repo (8 in `skills-src/`, 13 at their latest build in `skills-work/`). The repo has no CLAUDE.md of its own. `reverse-engineer-anything` was not audited (third-party, no source copy in the repo).
-  - 6 hunks applied (AB approved all 6):
-    - content-triage `2026-12-11.2`: the glossary line says the glossary is in the skills repo and a run does not read it (Rule 3); the dead fallback to `SkillsPlugins/content-triage/data/` was removed (it contradicted Rule 5); "off by default since 2026-11-22" became "off by default".
-    - invent-work `2026-12-11.1`: in Step 1, a sentence that could be read as "do not ask for the listed documents" was rewritten.
-    - diagnosing-bugs `2026-12-11.1`: the booster "Be aggressive. Be creative. Refuse to give up." was removed (upstream text).
-    - to-spec `2026-12-11.1`: "A LONG …" and "extremely extensive" became "A numbered list of user stories that covers every behaviour of the feature" (upstream text).
-  - The 4 zips were rebuilt into `skills/` and the root. `check-skills.py` ALL PASS. Each zip is equal to its source, file by file.
-  - The old zips were kept for rollback in `old-builds/` (see Open files).
-  - `README.md` and `managed-skills.md` (local only) were updated. Commit `3490abf` was pushed.
-- Uncommitted changes: none in tracked files. `codex-uploads/` is untracked and is not part of this work. Leave it alone.
+- Branch: main   Last commit: the handoff commit of part 2 (see `git log -1`); part 1 is `be12ec7`.
+- Uncommitted changes: none in tracked files.
+
+## Done (do not redo)
+- Part 1: retro-to-checks build 2026-12-13.1, commit `be12ec7`, pushed, on claude.ai (SHA-256 checked).
+- Part 2: became the merged own skill `handoff` 2026-12-13.1 (replaces the Matt Pocock handoff, agent-switch and the task-handover-prompt draft; decided with AB in a grilling session). 6 automatic test cases passed (results: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-handoff/results.md). Codex bundle rebuilt. `codex-uploads/` committed.
 
 ## Next step
-AB: for each of the 4 skills, compare the claude.ai copy with the old zip in its rollback folder (rule of 2026-11-27 in `managed-skills.md`). Then upload the 4 zips from `/Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills/` (content-triage, invent-work, diagnosing-bugs, to-spec) in claude.ai **Customize > Skills**. Then set "on claude.ai since <date>" in `managed-skills.md` for each one.
+Part 3: read /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-work-automation-interview.md, check overlap with the installed skills, and show AB the draft and the risky needs before saving.
 
-## Open files and key paths
-- /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-src/content-triage/SKILL.md : changed by the audit (3 hunks).
-- /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-src/invent-work/SKILL.md : changed by the audit (1 hunk).
-- /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-11.1/ : new sources of diagnosing-bugs and to-spec (local only; `skills-work/` is in `.gitignore`).
-- /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/zips-2026-12-11.1/ : zips of the 2 adapted skills.
-- /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/old-builds/ : rollback zips `build-2026-12-11.1/content-triage.zip`, `build-2026-11-23.1/invent-work.zip`, `build-2026-11-17.1/diagnosing-bugs.zip`, `build-2026-11-13.2/to-spec.zip`.
-- /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry (local only). It records the new builds as "not on claude.ai yet".
-- /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/prompt-audit-2026-10-20/report/check-skills.py : static checker; it also builds the zips.
+## Read order
+1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry and repo rules (local only).
+2. /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-all.md : the 9-part order.
 
 ## Decisions and constraints
-- Build numbers: content-triage `2026-12-11.2` (`2026-12-11.1` already existed). The other 3 skills use `2026-12-11.1`.
-- content-triage: the build markers of the scripts were also set to `2026-12-11.2` (`apply-run.py` `BUILD`, `common.js` `CT.build`, line 1 of each `.js` file, `references/run.md` line 5). Reason: a run compares the `BUILD` of `DATA/tools/apply-run.py` with the skill build. If they were different, every run would copy the scripts again. The script logic did not change. The "Fixes of build 2026-12-11.1" history notes were not changed.
-- Low-confidence finding F7 (the "(AB, <date>)" tags in content-triage) is flag only. No edit.
-- No behaviour test was run. Static checks only.
+- AB uploads zips to claude.ai and the Codex bundle to Codex himself. Never upload.
+- Never push without AB's yes. Never push the ContentTriage data folder.
+- Open: /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-13-skillsplugins-retro-to-checks-review-comments.md (review-history mode for retro-to-checks): do after part 9.
 
 ## Do not
-- Do not use `git add -A`: it adds the untracked `codex-uploads/`. Give explicit paths.
-- Do not trust the shell `grep` in Claude Code for searches over `skills-work/` or other folders in `.gitignore`: it skips them. Use `/usr/bin/grep`.
-- Do not run `check-skills.py` with the default Python: it has no PyYAML, and `uv` picks Python 3.15, which has no cached wheel. This works offline: `uv run --offline --no-project --python 3.13 --with pyyaml python3 <checker> ...`.
-- Do not use `perl -pi -e '... if $.==1' file1 file2 ...`: `$.` does not reset between files. Run it once for each file.
-- Do not upload build 2026-11-26.1 of content-triage (it is superseded; see `managed-skills.md`).
+- Do not use `tools/git-agent.sh commit` when other files are staged: it runs a plain `git commit` and takes them too. Use `git commit --only -- <paths>`.
+- Do not run check-skills.py with `uv --python 3.13` in the desktop VM (no Python 3.13 offline). Use `python3` (3.10 with PyYAML).
+- check-skills.py with an old-zip folder reports FAIL "same file list" when a skill gets new files on purpose; run it also without the third argument.
 
 ## How to check
-- `uv run --offline --no-project --python 3.13 --with pyyaml python3 prompt-audit-2026-10-20/report/check-skills.py skills-work/2026-12-11.1 /tmp/x skills` from the repo root. Expected: `Result: ALL PASS`.
-- `git -C /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins status -sb`. Expected: `## main...origin/main` (plus 1 ahead after the HANDOFF checkpoint commit, until a push).
-- Behaviour test (open): run to-spec with the old and the new build on the same conversation, and compare the stories that each one covers.
+- `git -C /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins status -sb` : `## main...origin/main`, no changes.
+- `python3 prompt-audit-2026-10-20/report/check-skills.py <src> /tmp/x` from the folder : `Result: ALL PASS`.
+
+## Suggested skills
+- handoff : checkpoints and the Next prompt. Without it: update this file after each part.
+- skill-creator : building and testing a new skill. Without it: 2 test cases, with and without the skill.
+
+## Next prompt
+    Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins (connect it, and connect /Users/abhijit/Downloads/WORKSPACE/ContentTriage).
+    1. Read /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/HANDOFF.md first, then the files in its "Read order".
+    2. Check the state: git status -sb and git log -3 --oneline. If the result does not match "State", tell me the difference before you change files.
+    3. Continue from "Next step": part 3, work-automation-interview.
+    Done means: part 3 is built, tested, committed, and recorded in the 3 copies of managed-skills.md; I have the zip.
+    Stop and ask me only if: a choice has no clear answer; a step is destructive; a change is outside the part.
+    Keep HANDOFF.md current after each step that changes files. If you have the handoff skill, load it.
+    End the run with three headings: Blocked on me, Changed, Found.
 
 ## Log
-- 2026-12-11 19:40 Claude home: prompt audit report and proposed diff (6 hunks), then a second review (F1 rewrite corrected).
-- 2026-12-11 20:15 Claude home: 6 hunks applied, 4 zips rebuilt, commit `3490abf`, pushed.
-- 2026-12-11 20:25 Claude home: HANDOFF.md created (checkpoint).
-- 2026-12-11 23:15 Claude home (from the Content Triage session): git-agent.sh fixed for macOS bash 3.2, commit `cf18ecd`; pushed 2026-12-11 (`origin/main` = `9df8d52`).
+- 2026-12-11 Claude home: prompt audit (4 skills rebuilt, `3490abf`); git-agent.sh fix `cf18ecd`; pushed.
+- 2026-12-13 12:00 Claude home: part 1, retro-to-checks 2026-12-13.1, `be12ec7`, pushed by AB.
+- 2026-12-13 16:30 Claude home: part 2, merged skill handoff 2026-12-13.1; Codex bundle rebuilt; codex-uploads/ committed; pushed.
