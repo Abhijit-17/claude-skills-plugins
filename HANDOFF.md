@@ -30,6 +30,7 @@ Part 3: read /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2
 - Open: /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-13-skillsplugins-retro-to-checks-review-comments.md (review-history mode for retro-to-checks): do after part 9.
 
 ## Do not
+- Do not forget agent-config: after each new build, copy the skill folder into /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config/skills/<name>/, commit there, push with AB's yes (rule in managed-skills.md, "Install targets").
 - Do not use `tools/git-agent.sh commit` when other files are staged: it runs a plain `git commit` and takes them too. Use `git commit --only -- <paths>`.
 - Do not run check-skills.py with `uv --python 3.13` in the desktop VM (no Python 3.13 offline). Use `python3` (3.10 with PyYAML).
 - check-skills.py with an old-zip folder reports FAIL "same file list" when a skill gets new files on purpose; run it also without the third argument.
@@ -55,4 +56,5 @@ Part 3: read /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2
 ## Log
 - 2026-12-11 Claude home: prompt audit (4 skills rebuilt, `3490abf`); git-agent.sh fix `cf18ecd`; pushed.
 - 2026-12-13 12:00 Claude home: part 1, retro-to-checks 2026-12-13.1, `be12ec7`, pushed by AB.
-- 2026-12-13 16:30 Claude home: part 2, merged skill handoff 2026-12-13.1; Codex bundle rebuilt; codex-uploads/ committed; pushed.
+- 2026-12-13 16:30 Claude home: part 2, merged skill handoff 2026-12-13.1; pushed.
+- 2026-12-13 20:15 Claude home: found agent-config (Claude Code and Codex read skills from it); synced 24 skills, removed agent-switch (`d889698` there); removed codex-uploads/ here.
