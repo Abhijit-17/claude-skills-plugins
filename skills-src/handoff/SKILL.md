@@ -3,7 +3,7 @@ name: handoff
 description: Keep work movable between agents, sessions and harnesses (Claude Code, Codex, claude.ai, Cowork). Keeps HANDOFF.md current in the work folder (checkpoint), closes a session with a short structured handoff and a paste-ready Next prompt, hands work to another project as a dated work order, and rewrites a new task into one start prompt with "Done means" and stop rules. Use when the user says "handoff", "switch", "stop here", "checkpoint", "next prompt", "hand this to another project", "write the prompt for this run", when a usage limit is near, at the start of work in a folder that has HANDOFF.md, after a step that changed files when the user's rules ask for checkpoints, or when the user asks to set up an automatic handoff near a token limit.
 license: MIT
 metadata:
-  build: "2026-12-19.2"
+  build: "2026-12-19.3"
   source: "Merges handoff (mattpocock/skills@7739eae, MIT), agent-switch (AB, claude.ai copy of 2026-12-13) and task-handover-prompt (content-triage S-20261123-2; claude.dev/blog/getting-the-most-out-of-opus-5-5/). Design decided with AB on 2026-12-13. Auto-handoff job (2026-12-19): AB request, handoff ContentTriage/handoffs/HANDOFF-2026-12-19-skillsplugins-auto-handoff-hook.md."
 ---
 

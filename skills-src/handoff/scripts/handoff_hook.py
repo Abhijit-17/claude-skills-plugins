@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""handoff_hook.py, build 2026-12-19.1 (skill `handoff`, job "auto-handoff"). ASD-STE100.
+"""handoff_hook.py, build 2026-12-19.3 (skill `handoff`, job "auto-handoff"). ASD-STE100.
 
 Claude Code hooks for a handoff near a token limit. No hook can type /clear,
 so the user types it. The hooks do the rest.
@@ -8,9 +8,14 @@ so the user types it. The hooks do the rest.
                  limit or above (env HANDOFF_TOKEN_LIMIT, default 190000), one time
                  for each session, it blocks the stop and tells Claude to run the
                  handoff skill (job Close) and then to ask the user to type /clear.
-  session-start  SessionStart hook, matcher "clear". If the folder has a handoff
-                 file that is less than 1 hour old, it prints one line for Claude:
-                 read that file first.
+  session-start  SessionStart hook, matcher "clear". It uses the file that the
+                 Close job recorded for this folder (see record), if that file is
+                 less than 1 hour old. Else, if the folder has HANDOFF.md or
+                 *-HANDOFF.md less than 1 hour old, it uses the newest one. It
+                 prints one line for Claude: read that file first.
+  record FOLDER FILE   Called by the Close job. Writes the folder and the full
+                 path of its handoff file to ~/.claude/handoff-hook/last.json, so
+                 a handoff in a subfolder (for example handoffs/) is found.
   install SETTINGS SCRIPT   Add both hooks to a settings.json file (backup first,
                  no change if they are there already). SCRIPT is the full path of
                  this file as the hooks must call it.
@@ -68,10 +73,32 @@ def find_handoff(folder):
     return max(c, key=os.path.getmtime) if c else None
 
 
+def record(folder, path):
+    """Close job: remember the handoff file of this folder (a subfolder file is not found by a search)."""
+    folder, path = os.path.realpath(folder), os.path.realpath(path)
+    if not os.path.isfile(path): sys.exit(f'no such file: {path}')
+    os.makedirs(STATE, exist_ok=True)
+    tmp = os.path.join(STATE, 'last.json.tmp')
+    with open(tmp, 'w') as f: json.dump({'folder': folder, 'file': path, 'time': int(time.time())}, f)
+    os.replace(tmp, os.path.join(STATE, 'last.json'))
+    print(f'recorded: {path}')
+
+
+def recorded(folder):
+    """The file that the Close job recorded for this folder, or None."""
+    try: r = json.load(open(os.path.join(STATE, 'last.json')))
+    except Exception: return None
+    p = r.get('file') or ''
+    if r.get('folder') != os.path.realpath(folder) or not os.path.isfile(p): return None
+    return p
+
+
 def session_start(data):
     folder = os.environ.get('CLAUDE_PROJECT_DIR') or data.get('cwd') or ''
     if not folder: return
-    p = find_handoff(folder)
+    p = recorded(folder)
+    if not p or time.time() - os.path.getmtime(p) >= 3600:
+        p = find_handoff(folder)  # the search of build 2026-12-19.1, top folder only
     if p and time.time() - os.path.getmtime(p) < 3600:
         print(f'Read {os.path.abspath(p)} first, then continue from its "Next step". '
               'Do not repeat the work in its "Done" section.')
@@ -105,6 +132,9 @@ def main():
     if a[:1] == ['install']:
         if len(a) != 3: sys.exit(__doc__)
         install(os.path.expanduser(a[1]), os.path.expanduser(a[2])); return
+    if a[:1] == ['record']:
+        if len(a) != 3: sys.exit(__doc__)
+        record(os.path.expanduser(a[1]), os.path.expanduser(a[2])); return
     try:
         data = json.load(sys.stdin)
         if a[:1] == ['stop']: stop(data)
