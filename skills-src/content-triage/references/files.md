@@ -8,6 +8,7 @@ ContentTriage/                  (the Data Folder; private; its own local git rep
 ├── GOALS.md                    AB owns it. Never change it by yourself.
 ├── sources.md                  The Source List (a Markdown table).
 ├── config.md                   The limits (key = value).
+├── settings-list.md            The Settings List: Setting Entries `C-YYYYMMDD-N` (ADR 0012). apply-run.py adds and changes them.
 ├── .gitignore                  Has the lines `/digest-page/` and `/state/shutdown.request`.
 ├── digests/YYYY-MM-DD.md       One Digest for each day (the record). A second run on the same day updates it (ADR 0007).
 ├── digest-page/index.html      Only if `digest_page` = yes: the source of the Digest Page. Ignored by git.
@@ -50,6 +51,7 @@ If a key is missing, use this value:
 | catch_up_end_items | 30 | fast_triage_min_items | 40 |
 | inbox_max_age_years | 3 | shutdown_after_run | no |
 | max_carry_lines | 20 | max_open_points | (empty: off) |
+| track_tip_batch | 5 | | |
 
 The skill can write only two keys by itself: `digest_page_url` (after the first publish of the Digest Page) and `catch_up` (only on the user's command `catch-up on` or `catch-up off`).
 
@@ -57,7 +59,7 @@ The skill can write only two keys by itself: `digest_page_url` (after the first 
 
 ## state/seen.jsonl (the Seen Ledger)
 
-One JSON object on each line. The key `id` is unique. Never remove a line. Change a line only to update `status`, `proposal`, `paired`, `paired_status`, `refs`, `flags`, or `note`.
+One JSON object on each line. The key `id` is unique. Never remove a line. Change a line only to update `status`, `proposal`, `paired`, `paired_status`, `refs`, `flags`, `track`, or `note`.
 
 ```json
 {"id":"yt:VIDEOID","url":"https://www.youtube.com/watch?v=VIDEOID","title":"...","source":"Martin Kleppmann","platform":"youtube","from":"source","first_seen":"2026-11-04","bucket":"Learn","fit":3,"goal":"distributed systems","proposal":"L-20261104-1","read":null,"status":"open","flags":["no_transcript"],"note":""}
@@ -82,7 +84,8 @@ An item with Paired Proposals is still one line. It has two more fields:
 | `status` | `done` (no further action), `open` (proposal waits), `approved`, `rejected`, `expired`, `backlog`, `jobhunt` (Jobhunt line, promotable), `weak` (Weak Fit, promotable), `more` (not expanded, promotable) |
 | `flags` | any of `no_transcript`, `link_not_read`, `injection`, `repeat`, `part_read` (only parts of a long transcript were read; see reading.md), `fast_triage` (scored from the title and the start of the text only; see run.md Step 6), `refs_not_read` (a link that the author relies on was not read; see `refs`) |
 | `refs` | Optional. The reference check ([reading.md](reading.md), "References of an item"). A list of strings: `read: <url>` or `not read: <url> (<reason>)`. `[]` = no link is relied on. A missing field (older lines) = not checked. Only an item with a Learn or Skill-bucket Proposal has it |
-| `note` | free text, for example the reject reason, "repeat of yt:...", "also a Mindset idea" |
+| `track` | Optional (ADR 0012). `learning` or `efficiency`; a missing field = no Track. At most one Track for each item. Older lines have no `track` and stay valid |
+| `note` | free text, for example the reject reason, "repeat of yt:...", "also a Mindset idea", "tip used in S-...", "setting C-..." |
 
 A Short Read item has `status` = `done`. The read's own state (kept, dropped, revisits) is in its read file. After `promote <key> skill`, a Mindset item has both `read` and `proposal`; then `status` is the status of the Proposal (ADR 0006).
 
@@ -124,6 +127,19 @@ last_revisit: null
 
 The "Kept" list is the set of read files with `state: kept`.
 
+## settings-list.md (the Settings List)
+
+AB asked for it on 2026-12-19. Each **Setting Entry** is one section. apply-run.py puts a new entry before the section "## Candidates" (if it exists), else at the end, and changes only the Status line on `setting applied` or `setting reject`.
+
+```md
+## C-YYYYMMDD-N: <short title>
+- **Status:** proposed | applied on <Mac>, <date> (AB said so) | rejected, <date> (AB said so)
+- **How:** <the exact key and value, or the command>
+- **Why:** <one sentence>
+- **Source:** <X or YouTube link of the item>
+- **Docs checked <YYYY-MM-DD>:** <docs link> | not checked
+```
+
 ## digests/YYYY-MM-DD.md (one Digest)
 
 One file for each day. A second run on the same day (or an `add` command) updates the file of that day: the counts, the sections and the Problems cover all the runs of the day (ADR 0007). Sections in this order. Leave out an empty section, except "Problems" (write "None."). Count each item once, in its main bucket, also when it has Paired Proposals. Write both Paired Proposals in the section of the main bucket, with the Proposal of the main bucket first.
@@ -139,6 +155,9 @@ One file for each day. A second run on the same day (or an `add` command) update
 ## Top pick
 <title> · <link (always)> · <bucket> · fits: <goal>
 <one sentence: why it is the top pick today>
+
+## Tracks
+<apply-run.py writes it (ADR 0012). For each Track with a new item today or a Tip not used yet: the title, the new items of the day ("<ID or key> · <title> · <link> · <bucket>"), and "Tips: <n> of 5 (not used yet)". Then "New settings": the Setting Entries of the day ("C-... · <title>"). An item in a Track is also in its bucket section; the counts line counts it once.>
 
 ## Open proposals
 <each proposal with status open, oldest first, with its age in days: "L-20261101-2 · <topic> · 3 days">

@@ -43,6 +43,19 @@ Be strict. Most items are 0 or 1. Hype ("this changes everything"), adverts, giv
 
 A **Jobhunt** item gets one line only: no Short Read and no Proposal in a run, and no place in the daily limits. Give it a Fit Score as usual. Its `status` is `jobhunt`. The user can `promote` it later.
 
+### Track (after the bucket; ADR 0012)
+
+A **bucket** says what to do with an item. A **Track** says what the item is about. After you choose the bucket, set the field `track` if one row fits. Most items have no Track. An item has at most one Track. A Track does not change the Fit Score or the bucket.
+
+| `track` | Title in the digest | What belongs to it | Feeds |
+|---|---|---|---|
+| `learning` | Learn better with Claude | Methods to learn and remember more with AI: tutor rules, recall, review, practice | `teach-from-source` |
+| `efficiency` | Claude performance and tokens | Better results from Claude or Codex with fewer tokens, less time, fewer limit stops | `claude-usage-audit`, `claude-code-context-diet`, the **Settings List** |
+
+An item about agents in general is not in a Track. Keep the Tracks narrow.
+
+**Tips.** A Weak Fit item (fit 1) with a Track is a **Tip**. When a Track has `track_tip_batch` (5) Tips that are not used yet (`apply-run.py tracks DATA`), write one **Combined Proposal**: a Skill-bucket Proposal "improve <skill>" for a skill in the "Feeds" column, with the links of all the Tips. If that skill does not exist yet, the Proposal is "build <skill>" and links its handoff, if one exists (AB, 2026-12-19). Before you write it, leave out the Tips that repeat each other, the Tips that the official docs show as wrong, and the Tips that the skill already covers (compare with its SKILL.md). Then mark each Tip in the Proposal as used: an `updates` line with the note `tip used in S-YYYYMMDD-N`. Write at most one Combined Proposal for each Track in one run. It counts against the daily limit of Skill-bucket Proposals.
+
 When an item fits two buckets, choose the bucket with the most useful next step for the user's goals. This is the main bucket. The Digest lists the item only in its main bucket. Add a note "also a <bucket> idea" for the other bucket. The next part makes one exception.
 
 ### Paired Proposals (the Learn bucket and the Skill bucket)
@@ -103,7 +116,9 @@ The `References:` line comes from the reference check ([reading.md](reading.md),
 
 ## 7. Skill-bucket Proposal (fit 2 or more)
 
-Before you write it, compare with the skills that the user already has (registry `managed-skills.md` and this session's skill list). If a similar skill exists, say so. Then the proposal is "improve <skill>", or the item goes to Skip (reason "already covered by <skill>"). If this reason applies to an item with a Learn main bucket, write no Skill-bucket Proposal for it (section 4).
+**Setting test** (first; ADR 0012). Ask: is the whole method only a change of one setting, one flag or one line in a rules file (for example `CLAUDE.md`, `AGENTS.md`, `settings.json`, `config.toml`)? If yes, write no Skill-bucket Proposal. Write a **Setting Entry** for the **Settings List** (`settings-list.md` in the Data Folder) instead, with the ID `C-YYYYMMDD-N`, in the results field `settings` (scripts.md). Check the exact key in the official docs first, and give the docs link and the check date. If the docs do not have the key, write "not checked". Never change the user's settings files. The item keeps its bucket, `status` = `done`, and the note `setting C-YYYYMMDD-N`.
+
+Then compare with the skills that the user already has (registry `managed-skills.md` and this session's skill list). If a similar skill exists, say so. Then the proposal is "improve <skill>", or the item goes to Skip (reason "already covered by <skill>"). If this reason applies to an item with a Learn main bucket, write no Skill-bucket Proposal for it (section 4).
 
 List what the skill would need. Show any risky need at the top.
 

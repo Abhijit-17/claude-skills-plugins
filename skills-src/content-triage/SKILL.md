@@ -1,8 +1,8 @@
 ---
 name: content-triage
-description: Watches the user's short list of YouTube channels and X accounts, plus the X Bookmarks and YouTube Watch later inboxes, and sorts each new item into one main bucket (Learn, Skill, Mindset, Jobhunt, Skip) against the user's goals file. An item that fits both Learn and Skill well gets two proposals. Writes a digest with short reads and proposals that wait for approval. Use when the user says "content-triage" or "triage", asks to run the triage now, gives a triage command (setup, run now, add, approve, reject, promote, catch-up, kept, drop, status) with an ID such as L-20261104-1, S-20261104-2 or R-20261104-1, or when a scheduled task calls this skill.
+description: Watches the user's short list of YouTube channels and X accounts, plus the X Bookmarks and YouTube Watch later inboxes, and sorts each new item into one main bucket (Learn, Skill, Mindset, Jobhunt, Skip) against the user's goals file. An item that fits both Learn and Skill well gets two proposals. Items about two topics (learning with AI, Claude performance and tokens) also get a Track, and a one-setting tip goes to a Settings List. Writes a digest with short reads and proposals that wait for approval. Use when the user says "content-triage" or "triage", asks to run the triage now, gives a triage command (setup, run now, add, approve, reject, promote, catch-up, kept, drop, setting, status) with an ID such as L-20261104-1, S-20261104-2 or R-20261104-1, or when a scheduled task calls this skill.
 metadata:
-  build: "2026-12-11.2"
+  build: "2026-12-19.1"
 ---
 
 # Content triage
@@ -43,7 +43,8 @@ The words in **bold** have one fixed meaning. They are defined in the design glo
 | `promote <key> skill` | Make a Skill-bucket Proposal from a Mindset item (ADR 0006). | [references/commands.md](references/commands.md) |
 | `catch-up on` / `catch-up off` | Turn **Catch-up Mode** on or off (higher daily limits, no digest length limit). | [references/commands.md](references/commands.md) |
 | `kept <R-ID>` / `drop <R-ID>` | Reply to a **Revisit** of a **Short Read**. | [references/commands.md](references/commands.md) |
-| `status` | Show the open proposals, the last run, and the open problems. Change no file. | [references/commands.md](references/commands.md) |
+| `setting applied <C-ID> <Mac>` / `setting reject <C-ID>` | Change the status of a **Setting Entry** in the **Settings List** (ADR 0012). Only the user says that a setting is applied. | [references/commands.md](references/commands.md) |
+| `status` | Show the open proposals, the last run, the open problems, the **Tracks** and the open settings. Change no file. | [references/commands.md](references/commands.md) |
 
 If the user says only "content-triage" or "triage" with no command, show `status` and the list of commands.
 
@@ -51,7 +52,7 @@ If the user says only "content-triage" or "triage" with no command, show `status
 
 - [references/run.md](references/run.md): the run, step by step.
 - [references/reading.md](references/reading.md): how to read YouTube and X with the browser, and the limits.
-- [references/triage.md](references/triage.md): the **Fit Score**, the buckets, and the templates for Short Reads and Proposals.
+- [references/triage.md](references/triage.md): the **Fit Score**, the buckets, the **Tracks** and **Tips**, the setting test, and the templates for Short Reads and Proposals.
 - [references/files.md](references/files.md): the formats of the Seen Ledger, the cursors, the digest and the read files.
 - [references/scripts.md](references/scripts.md): the stored scripts (browser collect scripts and `apply-run.py`), the results file and the usage report. This is the default method.
 - [references/digest-page.md](references/digest-page.md): the notification, and the optional **Digest Page** (off by default).

@@ -92,6 +92,12 @@ Triage links that the user gives in the chat. `add` takes only X and YouTube lin
 2. Set `state: kept` or `state: dropped`. A read with either state never comes back as a Revisit.
 3. For `kept`, say one short line of encouragement, with no praise of the user's character. For `drop`, say "OK, it will not come back."
 
+## setting applied <C-ID> <Mac> / setting reject <C-ID>
+
+1. Only the user can say that a setting is applied. Never change the user's settings files yourself.
+2. Run `python3 DATA/tools/apply-run.py setting DATA <C-ID> applied "<Mac>"` or `python3 DATA/tools/apply-run.py setting DATA <C-ID> rejected`. It changes only the Status line of that entry in `settings-list.md`.
+3. Commit the Data Folder.
+
 ## status
 
 Change no file. Show:
@@ -99,4 +105,5 @@ Change no file. Show:
 - The open proposals, oldest first, with their age in days and the days until they expire. Read `status` and `paired_status`. For a Paired Proposal, add the ID of the other one and its status.
 - The sources with `fails` above 0.
 - The usage of the last runs and the month forecast (`apply-run.py usage DATA`).
+- The Tracks: the Tips not used yet for each Track, and the open Setting Entries (`apply-run.py tracks DATA`).
 - The list of commands.

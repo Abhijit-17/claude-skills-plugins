@@ -102,6 +102,14 @@ _Avoid_: Relevance, rating, priority
 An item with a fit score of 1. It gets one line with its link in its bucket, and no Short Read or Proposal. AB can promote it in a chat.
 _Avoid_: Maybe, low priority
 
+**Track**:
+A topic label beside the bucket (ADR 0012). The bucket says what to do with an item; the Track says what the item is about. There are two Tracks: `learning` (learn better with Claude) and `efficiency` (Claude performance and tokens). Most items have no Track. An item has at most one Track. A Track does not change the Fit Score.
+_Avoid_: Tag, category, topic bucket, second bucket
+
+**Tip**:
+A Weak Fit item that has a Track. Tips of one Track collect until there are 5 that are not used yet. Then they give one Combined Proposal.
+_Avoid_: Hint, trick, small item
+
 **Top Pick**:
 The one item at the start of a digest with the highest value that day, with one sentence that tells why.
 _Avoid_: Highlight, featured item, item of the day
@@ -109,6 +117,14 @@ _Avoid_: Highlight, featured item, item of the day
 **Config File**:
 The file `ContentTriage/config.md`. It holds the limits for each run (for example, a maximum of 3 Short Reads). AB can change it with no rebuild.
 _Avoid_: Settings, options
+
+**Settings List**:
+The file `ContentTriage/settings-list.md`. It lists changes to the settings of AB's tools (Claude Code, Codex, rules files), one Setting Entry each. It is not the Config File: the Config File holds the limits of this skill.
+_Avoid_: Settings (alone), config, preferences
+
+**Setting Entry**:
+One section of the Settings List, with the ID `C-YYYYMMDD-N`, the exact key and value, the source link and a check against the official docs. The setting test writes one when the whole method of an item is a change of one setting, flag or rules-file line. A Setting Entry is not a Proposal. AB changes his files himself and then says `setting applied <C-ID> <Mac>`.
+_Avoid_: Setting Proposal, config change
 
 ### Outputs
 
@@ -139,6 +155,10 @@ _Avoid_: Recommendation, suggestion, ticket
 **Paired Proposal**:
 One of the two Proposals that come from one item. The item fits both the Skill bucket and the Learn bucket with a fit score of 2 or more. One Paired Proposal is a Skill-bucket proposal (`S-...`). The other is a Learn proposal (`L-...`). The item has one main bucket, and the Digest lists it there. Each Paired Proposal names the ID of the other. Each waits for its own approval, so AB can approve one and reject the other.
 _Avoid_: Second Proposal, Twin Proposal, Duplicate Proposal, Linked Proposal
+
+**Combined Proposal**:
+A Skill-bucket Proposal that collects 5 Tips of one Track: "improve <skill>" for a skill that the Track feeds, or "build <skill>" if that skill does not exist yet. It has the links of all its Tips. At most one for each Track in one run. Its Tips are then used (ledger note `tip used in S-...`).
+_Avoid_: Batch proposal, merged proposal
 
 **Course**:
 One teach-from-source workspace under `~/Downloads/LEARNING/`, with its own MISSION.md. A run only reads the MISSION.md of each course. It never writes into a course.

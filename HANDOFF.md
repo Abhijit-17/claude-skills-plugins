@@ -2,29 +2,30 @@
 Folder: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins
 Machine: home Mac
 Last agent: Claude (claude.ai Project "Skills Plugins and More", Mac folders connected)
-Updated: 2026-12-19 06:00, IST (UTC+5:30)
+Updated: 2026-12-19 08:00, IST (UTC+5:30)
 Status: in progress
 
 ## Goal
-Finish the open parts of two work lists from the Content Triage project, one part at a time:
+Do the open Skills Plugins work in AB's order of 2026-12-19, one item at a time: P1 content-triage Tracks (done), P2 handoff auto-handoff hook, P3 teach-from-source changes, then a table of the unlisted handoffs for AB to choose from, then the rest of the two old lists:
 /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-all.md (parts 3 to 9) and
-/Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-21-skillsplugins-all.md (parts 8 to 10).
+/Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-21-skillsplugins-all.md (parts 8 and 9; part 10 is in P3).
 For each part: read its handoff, check overlap with managed-skills.md, show AB the risky needs and the draft, save only after a yes, test, commit.
 Done means: each open part is built (or dropped by AB), committed in SkillsPlugins and agent-config, pushed with AB's yes, and recorded in the 3 copies of managed-skills.md; AB has the zip.
 
 ## State
-- SkillsPlugins: branch main, last commit `b49f514` = origin/main; then the handoff commit of 2026-12-19 (not pushed).
-- agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config): main, `d889698` = origin/main.
+- SkillsPlugins: branch main; last commit = the P1 commit of 2026-12-19 (see `git log -1`), pushed.
+- agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config): main; last commit = content-triage 2026-12-19.1, pushed.
 - Uncommitted: none. Local only: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-work-automation-interview/SKILL.md (part 3 draft).
 
 ## Done (do not redo)
 - 2026-11-21 list, parts 1 to 7: content-triage fixes, verify-skill-setup Stop hook, subagent-fold-audit, retro-to-checks, tech-adoption-spike, whiteboard-defense, invent-work (all built 2026-11-22/23).
 - 2026-11-25 list, part 1: retro-to-checks 2026-12-13.1 (`be12ec7`), on claude.ai.
 - 2026-11-25 list, part 2: became the merged skill `handoff` 2026-12-13.1 (`86df16b`), on claude.ai; agent-switch retired.
+- P1 (2026-12-19): content-triage build 2026-12-19.1 (Tracks, Tips, Settings List, ADR 0012); in agent-config; zip given to AB (claude.ai upload and the backfill in the Content Triage project are AB's).
 - Found the install target for Claude Code and Codex: agent-config. Synced 24 skills, removed agent-switch, AGENTS.md section 4 uses handoff (`d889698`). codex-uploads/ removed (`b49f514`). Rule text in AGENTS.md; ~/.claude/CLAUDE.md has only the import line (checked).
 
 ## Next step
-Part 3 of the 2026-11-25 list (work-automation-interview): AB has the draft (shown 2026-12-13) but has not approved it. Show it again from the local-only file above, get a yes for the draft and the 4 automatic test runs, then build.
+First check that the claude.ai copy of content-triage is build 2026-12-19.1 (AB uploads it). Then P2: read /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-19-skillsplugins-auto-handoff-hook.md, check each hook field in the current docs (Claude Code hooks; Codex hooks), show AB the settings diff, test in a throwaway folder with a 20k limit. Hook script goes in agent-config (claude/hooks/); office Mac hooks in agent-config/claude/settings.office.json; home Mac: give AB a diff for ~/.claude/settings.json (AB, Q4: both).
 
 ## Read order
 1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry, repo rules, "Install targets".
@@ -32,7 +33,9 @@ Part 3 of the 2026-11-25 list (work-automation-interview): AB has the draft (sho
 3. /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-21-skillsplugins-all.md : parts 8 to 10 (full text inside).
 
 ## Decisions and constraints
-- Open, in order: 2026-11-25 parts 3 work-automation-interview, 4 comment-triage (overlaps retro-to-checks Step 8), 5 state-machine-extract (AB: minimal skill or fold into codebase-design), 6 test-gap-filler, 7 file-token-limit-hook, 8 security-audit-team (do not build the old draft; read github.com/cloudflare/security-audit-skill first; AB decides), 9 life-interview-to-memory. Then 2026-11-21 parts 8 work-to-post, 9 home-repo-setup (check overlap with agent-config, which is already a home repo), 10 teach-from-source change list (Jane Street tutor; AB's own skill).
+- AB's answers of 2026-12-19: Q2 a Combined Proposal for a skill that does not exist says "build <skill>"; Q3 the Tracks backfill runs in the Content Triage project; Q5 the 3 teach-from-source handoffs (2026-11-21 part 10, 2026-12-13 tutor-rules, 2026-12-19 learning-changes) are one item (P3); Q6 after P1 to P3, a one-line table of the unlisted handoffs, AB picks; Q7 push both repos after each item when its tests pass.
+- P3 prompt (AB): "Read /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-19-skillsplugins-teach-from-source-learning-changes.md. Compare it with the current teach-from-source skill and propose one diff. Let me accept or reject each change. Do not change the skill before that." Also use the 2026-12-13 tutor-rules handoff and 2026-11-21 part 10.
+- After P1 to P3, open in order: 2026-11-25 parts 3 work-automation-interview, 4 comment-triage (overlaps retro-to-checks Step 8), 5 state-machine-extract (AB: minimal skill or fold into codebase-design), 6 test-gap-filler, 7 file-token-limit-hook, 8 security-audit-team (do not build the old draft; read github.com/cloudflare/security-audit-skill first; AB decides), 9 life-interview-to-memory. Then 2026-11-21 parts 8 work-to-post, 9 home-repo-setup (check overlap with agent-config, which is already a home repo), 10 teach-from-source change list (Jane Street tutor; AB's own skill).
 - Also open: retro-to-checks review-history mode (/Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-13-skillsplugins-retro-to-checks-review-comments.md); open audit of retro-to-checks against Matt Pocock's /retro skill. About 30 newer handoffs of 2026-12-11 to 2026-12-13 are in the same handoffs folder and are not in any list yet: ask AB.
 - After each build: copy the skill folder into agent-config/skills/<name>/, commit there; a new skill needs install.sh on each Mac. AB uploads zips to claude.ai. Never push without AB's yes.
 
@@ -53,9 +56,9 @@ Part 3 of the 2026-11-25 list (work-automation-interview): AB has the draft (sho
 ## Next prompt
     Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins. Connect it, /Users/abhijit/Downloads/WORKSPACE/ContentTriage and /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync.
     1. Read /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/HANDOFF.md first, then the files in its "Read order".
-    2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins and in HomeOfficeSync/agent-config. The last commits are the 2026-12-19 handoff commit and d889698. If the result does not match "State", tell me the difference before you change files.
-    3. Continue from "Next step": part 3 of the 2026-11-25 list, work-automation-interview. Show me the draft and the risky needs again, and wait for my yes.
-    Done means: each open part in "Decisions and constraints" is built or dropped by me, committed in both repos, pushed with my yes, recorded in the 3 copies of managed-skills.md, and I have the zip.
+    2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins and in HomeOfficeSync/agent-config. Both last commits are "content-triage build 2026-12-19.1". If the result does not match "State", tell me the difference before you change files.
+    3. Continue from "Next step": P2, the auto-handoff hook for the handoff skill. Show me the settings diff and the risky needs, and wait for my yes.
+    Done means: P2 and P3 are done, then the table of unlisted handoffs is shown to me, then each open part in "Decisions and constraints" is built or dropped by me; each is committed and pushed in both repos, recorded in the 3 copies of managed-skills.md, and I have the zip.
     Stop and ask me only if: a choice has no clear answer; a step is destructive; a change is outside the part.
     Keep HANDOFF.md current after each part. If you have the handoff skill, load it.
     End the run with three headings: Blocked on me, Changed, Found.
@@ -66,3 +69,4 @@ Part 3 of the 2026-11-25 list (work-automation-interview): AB has the draft (sho
 - 2026-12-13 Claude home: agent-config found and synced (`d889698`); codex-uploads/ removed (`b49f514`); all pushed.
 - 2026-12-13 Claude home: part 3 draft shown, not approved; session paused.
 - 2026-12-19 Claude home: took over, wrote this handoff.
+- 2026-12-19 Claude home: new order P1 to P3 (AB); P1 content-triage 2026-12-19.1 built, committed and pushed in both repos.

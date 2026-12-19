@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
-"""content-triage apply-run.py, build 2026-11-22.2. ASD-STE100.
+"""content-triage apply-run.py, build 2026-12-19.1. ASD-STE100.
 
 The model gives one JSON file of triage results. This script writes the files:
 the Seen Ledger, the Cursors, the Short Read files, the day file, the Markdown
-digest (with the Carry-forward) and the usage log. The model writes only the
-outputs. No digest HTML (AB, 2026-11-22).
+digest (with the Carry-forward and the Tracks), the Settings List entries and
+the usage log. The model writes only the outputs. No digest HTML (AB, 2026-11-22).
 
 Usage:
   apply-run.py prep   DATA                     input for the collect scripts (compact JSON)
   apply-run.py apply  DATA results.json [--date YYYY-MM-DD]
   apply-run.py render DATA [--date YYYY-MM-DD] write the digest again from the day file
   apply-run.py usage  DATA                     month forecast from state/usage.jsonl
+  apply-run.py tracks DATA                     Tracks: tips not used yet, open settings (for `status`)
+  apply-run.py setting DATA C-ID applied MAC | rejected   change the status in settings-list.md
 Each file goes to <name>.tmp, then a rename. Python 3.8 or later, no packages.
 """
 import json, os, re, sys, glob, datetime as dt
 
-BUILD = '2026-12-11.2'
+BUILD = '2026-12-19.1'
 DEFAULTS = {
     'digest_read_minutes': 10, 'catch_up': 'no', 'proposal_expiry_days': 30,
     'max_carry_lines': 20, 'max_open_points': '', 'first_run_max_items_per_source': 10,
     'first_run_max_inbox_items': 50, 'max_posts_per_x_profile': 20,
     'x_post_read_usd': 0.005, 'x_owned_read_usd': 0.001, 'x_user_read_usd': 0.010,
-    'yt_quota_units_per_day': 10000,
+    'yt_quota_units_per_day': 10000, 'track_tip_batch': 5,
 }
+# Tracks (ADR 0012): what an item is about, beside its bucket. Keep them narrow.
+TRACKS = {'learning': 'Learn better with Claude', 'efficiency': 'Claude performance and tokens'}
+SETTINGS_FILE = 'settings-list.md'
 
 def die(m):
     sys.stderr.write('apply-run: ' + m + '\n'); sys.exit(1)
@@ -96,7 +101,7 @@ LINE_KEYS = ['weak_Learn', 'weak_Skill', 'weak_Mindset', 'jobhunt', 'more', 'ski
 
 def new_day(date):
     d = {'date': date, 'runs': 0, 'items': [], 'sources_read': 0, 'sources_active': 0,
-         'top_pick': None, 'usage': [], 'decide': []}
+         'top_pick': None, 'usage': [], 'decide': [], 'settings': []}
     for k in DAY_KEYS + LINE_KEYS: d[k] = []
     return d
 
@@ -129,17 +134,19 @@ def apply(D, res, date):
         if miss: die(f"item {o.get('id')}: missing {sorted(miss)}")
         if not re.match(r'^(yt|x):[\w-]+$', o['id']): die(f"bad key {o['id']}: only X and YouTube keys")
         if o['id'] in byk: die(f"{o['id']} is already in the Seen Ledger")
+        if o.get('track') not in (None, *TRACKS): die(f"item {o['id']}: bad track {o.get('track')!r}")
         for f in ('proposal', 'paired', 'read'):
             if o.get(f) and o[f] in used: die(f'{o[f]} is used already')
             if o.get(f): used.add(o[f])
         for k, v in (('first_seen', date), ('flags', []), ('note', ''), ('proposal', None), ('read', None), ('goal', None)):
             o.setdefault(k, v)
         L.append(o); byk[o['id']] = o
-    allowed = {'status', 'proposal', 'paired', 'paired_status', 'read', 'flags', 'refs'}
+    allowed = {'status', 'proposal', 'paired', 'paired_status', 'read', 'flags', 'refs', 'track'}
     for u in res.get('updates', []):
         o = byk.get(u.get('id')) or die(f"update: {u.get('id')} is not in the Seen Ledger")
         bad = set(u.get('set', {})) - allowed
         if bad: die(f"update {o['id']}: cannot change {sorted(bad)}")
+        if u.get('set', {}).get('track', None) not in (None, *TRACKS): die(f"update {o['id']}: bad track")
         for f in ('proposal', 'paired', 'read'):
             v = u.get('set', {}).get(f)
             if v and v != o.get(f) and v in used: die(f'{v} is used already')
@@ -148,7 +155,18 @@ def apply(D, res, date):
         if u.get('note'): add_note(o, u['note'])
     for r in res.get('reads', []):
         if os.path.exists(f"{D}/reads/{r['file']}"): die(f"reads/{r['file']} exists")
+    sl = read(f'{D}/{SETTINGS_FILE}', '') or ''
+    for s in res.get('settings', []):  # setting test (triage.md section 7): a C- entry, not an S- Proposal
+        if not re.match(r'^C-\d{8}-\d+$', s.get('id', '')): die(f"bad setting id {s.get('id')}")
+        if re.search(r'^## ' + re.escape(s['id']) + r'\b', sl, flags=re.M): die(f"{s['id']} is in {SETTINGS_FILE} already")
+        if not s.get('text', '').startswith('## ' + s['id'] + ':'): die(f"{s['id']}: text must start with '## {s['id']}: <title>'")
     save_ledger(D, L)
+    if res.get('settings'):
+        add = ''.join(s['text'].rstrip('\n') + '\n\n' for s in res['settings'])
+        if not sl: sl = '# Settings List\n\n'
+        m = re.search(r'^## Candidates', sl, flags=re.M)
+        sl = sl[:m.start()] + add + sl[m.start():] if m else sl.rstrip('\n') + '\n\n' + add
+        write(f'{D}/{SETTINGS_FILE}', sl.rstrip('\n') + '\n')
     for r in res.get('reads', []):
         write(f"{D}/reads/{r['file']}", r['text'].rstrip('\n') + '\n')
     for rv in res.get('revisit_files', []):
@@ -183,6 +201,8 @@ def apply_day(D, c, L, res, date, kind, log):
     for b in ('Learn', 'Skill', 'Mindset'): day['weak_' + b] += lines.get('weak', {}).get(b, [])
     for k in ('jobhunt', 'more', 'skip'): day[k] += lines.get(k, [])
     day['problems'] += res.get('problems', []); day['action'] += res.get('action', [])
+    day.setdefault('settings', []).extend(DOT.join([s['id'], s.get('title') or s['text'].split(':', 1)[1].strip().splitlines()[0]])
+                                          for s in res.get('settings', []))
     for t in res.get('decide', []):
         day['decide'].append(f"D-{date.replace('-', '')}-{len(day['decide']) + 1}: {t}")
     if res.get('top_pick'): day['top_pick'] = res['top_pick']
@@ -263,6 +283,7 @@ def render(D, date):
     sec('Action needed', [f'- {a}' for a in day['action']])
     tp = day.get('top_pick')
     if tp: sec('Top pick', [DOT.join([tp['title'], tp['link'], tp['bucket'], 'fits: ' + tp.get('goal', '')]), tp.get('why', '')])
+    sec('Tracks', tracks_body(c, L, day, byk))
     ops = open_proposals(L)
     sec('Open proposals', ['- ' + DOT.join([p['id'], p['o']['title'], p['o']['url'], f"{age(p['date'])} days"]
                                            + ([f"paired with {p['other']}"] if p['other'] else [])) for p in ops]
@@ -303,6 +324,43 @@ def render(D, date):
     S.extend(['## Problems', *((list(day['problems']) + [f'- Decide {t}' for t in day['decide']]) or ['None.']), ''])
     write(f'{D}/digests/{date}.md', '\n'.join(S).rstrip() + '\n')
 
+def tips(L, track):
+    """A Weak Fit item with a Track is a tip. A tip is used when its note has 'tip used in S-'."""
+    return [o for o in L if o.get('track') == track and o.get('status') == 'weak' and 'tip used in ' not in (o.get('note') or '')]
+
+def tracks_body(c, L, day, byk):
+    out = []
+    for k, title in TRACKS.items():
+        new = [byk[i] for i in day['items'] if (byk.get(i) or {}).get('track') == k]
+        n = len(tips(L, k))
+        if not new and not n: continue
+        out.append(f'**{title}** (`{k}`)')
+        out += ['- ' + DOT.join([o.get('proposal') or o.get('read') or o['id'], o['title'], o['url'], o.get('bucket') or 'backlog'])
+                for o in new]
+        out.append(f"- Tips: {n} of {c['track_tip_batch']} (not used yet)")
+    if day.get('settings'):
+        out += ['**New settings** (Settings List)'] + ['- ' + s for s in day['settings']]
+    return out
+
+def open_settings(D):
+    sl = read(f'{D}/{SETTINGS_FILE}', '') or ''
+    out = []
+    for m in re.finditer(r'^## (C-\d{8}-\d+): (.*)$', sl, flags=re.M):
+        st = re.search(r'^- \*\*Status:\*\*\s*(\w+)', sl[m.end():].split('\n## ', 1)[0], flags=re.M)
+        if st and st.group(1) == 'proposed': out.append(m.group(1) + DOT + m.group(2))
+    return out
+
+def setting(D, cid, status, mac):
+    p = f'{D}/{SETTINGS_FILE}'; sl = read(p) or die(f'{SETTINGS_FILE} not found')
+    m = re.search(r'^## ' + re.escape(cid) + r':.*$', sl, flags=re.M) or die(f'{cid} not in {SETTINGS_FILE}')
+    end = sl.find('\n## ', m.end()); end = len(sl) if end < 0 else end
+    block = sl[m.end():end]
+    today = dt.date.today().isoformat()
+    new = f'applied on {mac}, {today} (AB said so)' if status == 'applied' else f'rejected, {today} (AB said so)'
+    if not re.search(r'^- \*\*Status:\*\*', block, flags=re.M): die(f'{cid} has no Status line')
+    block = re.sub(r'^- \*\*Status:\*\*.*$', f'- **Status:** {new}', block, count=1, flags=re.M)
+    write(p, sl[:m.end()] + block + sl[end:]); print(f'{cid}: {new}')
+
 def render_body(D, c, day, S, sec, catch):
     start = len(S)
     def body(fold):
@@ -329,6 +387,13 @@ def main():
     elif cmd == 'apply': apply(D, json.loads(read(a[2])), date)
     elif cmd == 'render': render(D, date)
     elif cmd == 'usage': print(json.dumps(forecast(D)))
+    elif cmd == 'tracks':
+        c, L = config(D), ledger(D)
+        print(json.dumps({'tips': {k: len(tips(L, k)) for k in TRACKS}, 'batch': c['track_tip_batch'],
+                          'open_settings': open_settings(D)}, ensure_ascii=False))
+    elif cmd == 'setting':
+        if len(a) < 4 or a[3] not in ('applied', 'rejected') or (a[3] == 'applied' and len(a) < 5): die(__doc__)
+        setting(D, a[2], a[3], a[4] if a[3] == 'applied' else '')
     else: die(__doc__)
 
 if __name__ == '__main__':

@@ -54,6 +54,7 @@ At the start of a run: compare the `BUILD` line of `DATA/tools/apply-run.py` wit
   "reads": [ {"file": "2026-11-22-slug.md", "text": "---\nid: R-20261122-1\n...\n---\n\n<text>"} ],
   "revisit_files": ["2026-11-04-slug.md"],
   "lines": { "weak": {"Learn": [], "Skill": [], "Mindset": []}, "jobhunt": [], "more": [], "skip": [] },
+  "settings": [ {"id": "C-20261219-2", "title": "...", "text": "## C-20261219-2: ...\n- **Status:** proposed\n..."} ],
   "top_pick": {"title": "...", "link": "...", "bucket": "Learn", "goal": "...", "why": "..."},
   "action": [], "problems": ["- <source>: <cause and action>"], "decide": ["<a point that waits for AB>"],
   "usage": { "browser_scripts": 9, "pages": 31, "tokens": null,
@@ -62,7 +63,8 @@ At the start of a run: compare the `BUILD` line of `DATA/tools/apply-run.py` wit
 }
 ```
 
-- `items` are new ledger lines (format: [files.md](files.md)); an item with a Learn or Skill-bucket Proposal also has `refs`. `updates` can change only `status`, `proposal`, `paired`, `paired_status`, `read`, `flags` and `refs`, and add a `note`.
+- `items` are new ledger lines (format: [files.md](files.md)); an item with a Learn or Skill-bucket Proposal also has `refs`. `updates` can change only `status`, `proposal`, `paired`, `paired_status`, `read`, `flags`, `refs` and `track`, and add a `note`. An item can have `track` (`learning` or `efficiency`, ADR 0012); the script refuses another value.
+- `settings` are new Setting Entries (triage.md, section 7, setting test). Each `text` starts with `## <C-ID>: <title>`. The script refuses an ID that is in `settings-list.md` already, and writes nothing then.
 - `decide` lines get the IDs `D-YYYYMMDD-N` from the script.
 - `top_pick` is for the full day. Give it again in a second run of the same day only if it changes.
 

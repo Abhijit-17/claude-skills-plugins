@@ -2,7 +2,7 @@
 
 A **Triage Run** is often unattended (a **Scheduled Task**). Do not ask questions during a run. If something is not clear, take the safe choice, write it in the **Problems Section**, and continue.
 
-**Default method (build 2026-12-11.2; scripts since 2026-11-22.1):** do Steps 4, 5, 7 and 8 with the stored scripts in [scripts.md](scripts.md). The text of the steps below stays the rule set: the scripts follow it, and it is the fallback when a script fails.
+**Default method (build 2026-12-19.1; scripts since 2026-11-22.1):** do Steps 4, 5, 7 and 8 with the stored scripts in [scripts.md](scripts.md). The text of the steps below stays the rule set: the scripts follow it, and it is the fallback when a script fails.
 
 `DATA` below means the **Data Folder**. `TODAY` means the run date in the user's time zone, as `YYYYMMDD` (IDs) or `YYYY-MM-DD` (files).
 
@@ -75,7 +75,7 @@ Follow [triage.md](triage.md) for each new item:
 
 Then apply the limits of `config.md`:
 - Only items with a fit score of `min_fit_for_full_output` or more get a Short Read or a Proposal.
-- **The limits are for each day, not for each run** (ADR 0007). First count the outputs that earlier runs of today already wrote (the IDs `R-TODAY-*`, `L-TODAY-*`, `S-TODAY-*` in the Seen Ledger). Count only the IDs that a run wrote. The outputs of `promote` and `add` do not count against any limit, also not against the Catch-up limits (AB, 2026-11-19). You can tell them apart: an `add` line has `from` = `chat`, and a promote has `promoted YYYY-MM-DD` in its `note`. Only the rest of each limit is free for this run.
+- **The limits are for each day, not for each run** (ADR 0007). First count the outputs that earlier runs of today already wrote (the IDs `R-TODAY-*`, `L-TODAY-*`, `S-TODAY-*` in the Seen Ledger). Count only the IDs that a run wrote. The outputs of `promote` and `add` do not count against any limit, also not against the Catch-up limits (AB, 2026-11-19). You can tell them apart: an `add` line has `from` = `chat`, and a promote has `promoted YYYY-MM-DD` in its `note`. Only the rest of each limit is free for this run. Set the **Track** of each item and do the setting test before each Skill-bucket Proposal ([triage.md](triage.md)). A **Combined Proposal** from the Tips of a Track counts against the Skill-bucket limit (ADR 0012).
 - In **Catch-up Mode**, use `catch_up_max_short_reads`, `catch_up_max_learn_proposals` and `catch_up_max_skill_proposals` instead of the normal limits.
 - Sort each output type by fit score (then by the source note in `sources.md`, then by newest). Take items up to the free part of each limit. The extra items get one line under "More (not expanded)". They stay promotable.
 - Paired Proposals need a fit score of 2 or more, and also `min_fit_for_full_output` or more. Use the higher value.
