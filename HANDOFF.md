@@ -2,7 +2,7 @@
 Folder: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins
 Machine: home Mac
 Last agent: Claude (claude.ai Project "Skills Plugins and More", Mac folders connected)
-Updated: 2026-12-19 14:05, IST (UTC+5:30)
+Updated: 2026-12-19 18:10, IST
 Status: in progress
 
 ## Goal
@@ -19,6 +19,8 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 - Uncommitted: none. Local only: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-work-automation-interview/SKILL.md (part 3 draft).
 
 ## Done (do not redo)
+- 2026-12-19: retro-to-checks build 2026-12-19.1: jobs Text audit (#4 context-text-ablation), Review history (retro-to-checks-review-comments with the Uber incidents Proposal), Friction log (#15 agent-friction-log); AB approved. In agent-config. AB uploads the zip. Not tested on a real repo yet (Review history needs a repo with 100 or more review comments; AB names it).
+- 2026-12-19: handoff build 2026-12-19.3 (the hook finds a recorded handoff file in a subfolder); on claude.ai (checked).
 - 2026-12-19: new own skill usage-audit 2026-12-19.2 (first named claude-usage-audit, renamed: claude.ai refuses "claude" in a skill name; from HANDOFF-2026-12-13-skillsplugins-claude-usage-audit.md, merged with the claude-code-context-diet handoff of 2026-12-12 as job "Context diet"; AB's Q1 to Q4: merge, no proxy, numbers-only script, propose-only settings changes). check-skills ALL PASS; script tests on test transcripts pass. In agent-config (each Mac needs install.sh). AB uploads the zip. Not tested on AB's real logs (the VM cannot open ~/.claude): AB runs usage_report.py in Claude Code on the home Mac.
 - 2026-12-19: content-triage build 2026-12-19.2 (left-out Tips leave the count; from HANDOFF-2026-12-19-skillsplugins-content-triage-left-out-tips.md; AB approved, rule 3 included). In agent-config. AB uploads the zip.
 - P3 (2026-12-19): teach-from-source 1.3.0 (C1 diagnostic, C2 tutor loop in chat, C3 `practiced` needs 2 checks, C4 3-line lesson note, C5 mixed tests; C6 levels and C7 3 recall questions rejected by AB; ADR 0008). 1.2.0 patch committed first in the clone, without Co-Authored-By lines. 79 unit tests OK; build-cowork-zip drift check ok. Zip /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/Claude outputs/teach-from-source-1.3.0-tutor.zip (SHA-256 26d9b9d3...); in agent-config. AB uploads it. Test on lesson 0001 of /Users/abhijit/Downloads/LEARNING/low-level-design when AB starts that course.
@@ -30,7 +32,7 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 - Found the install target for Claude Code and Codex: agent-config. Synced 24 skills, removed agent-switch, AGENTS.md section 4 uses handoff (`d889698`). codex-uploads/ removed (`b49f514`). Rule text in AGENTS.md; ~/.claude/CLAUDE.md has only the import line (checked).
 
 ## Next step
-The one-line table of the unlisted handoffs (Q6) for AB to pick from (AB comes back to it later). Also open: the 2 Project copies of managed-skills.md are behind (the file is too big for one read; find another way).
+Work the queue of AB's table of 2026-12-19 (see "Decisions and constraints", line "Queue"), one item at a time: draft, show the diff, save after a yes, test, push both repos. Next item: #1 agent-config-audit with #2 unattended-run-guardrails merged in. Also open: the 2 Project copies of managed-skills.md are behind (the file is too big for one read; find another way).
 
 ## Read order
 1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry, repo rules, "Install targets".
@@ -41,7 +43,7 @@ The one-line table of the unlisted handoffs (Q6) for AB to pick from (AB comes b
 - AB's answers of 2026-12-19: Q2 a Combined Proposal for a skill that does not exist says "build <skill>"; Q3 the Tracks backfill runs in the Content Triage project; Q5 the 3 teach-from-source handoffs (2026-11-21 part 10, 2026-12-13 tutor-rules, 2026-12-19 learning-changes) are one item (P3); Q6 after P1 to P3, a one-line table of the unlisted handoffs, AB picks; Q7 push both repos after each item when its tests pass.
 - P3 prompt (AB): "Read /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-19-skillsplugins-teach-from-source-learning-changes.md. Compare it with the current teach-from-source skill and propose one diff. Let me accept or reject each change. Do not change the skill before that." Also use the 2026-12-13 tutor-rules handoff and 2026-11-21 part 10.
 - After P1 to P3, open in order: 2026-11-25 parts 3 work-automation-interview, 4 comment-triage (overlaps retro-to-checks Step 8), 5 state-machine-extract (AB: minimal skill or fold into codebase-design), 6 test-gap-filler, 7 file-token-limit-hook, 8 security-audit-team (do not build the old draft; read github.com/cloudflare/security-audit-skill first; AB decides), 9 life-interview-to-memory. Then 2026-11-21 parts 8 work-to-post, 9 home-repo-setup (check overlap with agent-config, which is already a home repo), 10 teach-from-source change list (Jane Street tutor; AB's own skill).
-- Also open: retro-to-checks review-history mode (/Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-13-skillsplugins-retro-to-checks-review-comments.md); open audit of retro-to-checks against Matt Pocock's /retro skill. About 30 newer handoffs of 2026-12-11 to 2026-12-13 are in the same handoffs folder and are not in any list yet: ask AB.
+- Queue (AB's table of the unlisted handoffs, 2026-12-19; files in /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/): build #1 agent-config-audit with #2 unattended-run-guardrails merged in; #3 code-mode-compare into usage-audit as a job; #6 diagnosing-bugs-facts-first (check first: maybe done); #7 tdd-agent-proof-tests and #8 invariant-property-hunt into tdd; #9 my-open-work and #10 dream-queue as one skill; #11 review-ready-handoff into two-axis-review; #12 merge-risk-score with #13 regret-free-merge-rate; #14 agent-ready-repo-audit; #19 decisions-with-defaults into to-spec; #21 db-query-index-audit; #28 spotlight-index-audit. Backlog: #16 post-pr-followup (until AB uses /ship), #17 agent-use-case-gate, #18 judge-evidence-audit, #20 shadow-parity-loop (until a rewrite starts), #22 perf-comparison-workflow, #24 agents-schema-map. Dropped: #5 fast-hook-check, #23 spring-boot-claude-setup, #25 pqc-crypto-inventory, #26 reframe-expert-words, #27 skills-over-mcp-server. Done: #4 context-text-ablation and #15 agent-friction-log and retro-to-checks-review-comments (all in retro-to-checks 2026-12-19.1). Then the old lists (line above).
 - After each build: copy the skill folder into agent-config/skills/<name>/, commit there; a new skill needs install.sh on each Mac. AB uploads zips to claude.ai. Never push without AB's yes.
 
 ## Do not
@@ -62,7 +64,7 @@ The one-line table of the unlisted handoffs (Q6) for AB to pick from (AB comes b
     Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins. Connect it, /Users/abhijit/Downloads/WORKSPACE/ContentTriage and /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync.
     1. Read /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/HANDOFF.md first, then the files in its "Read order".
     2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins and in HomeOfficeSync/agent-config (see "State"). If the result does not match "State", tell me the difference before you change files.
-    3. Continue from "Next step": the table of unlisted handoffs.
+    3. Continue from "Next step": the next item of the Queue.
     Done means: the table of unlisted handoffs is shown to me, then each open part in "Decisions and constraints" is built or dropped by me; each is committed and pushed in both repos, recorded in the 3 copies of managed-skills.md, and I have the zip.
     Stop and ask me only if: a choice has no clear answer; a step is destructive; a change is outside the part.
     Keep HANDOFF.md current after each part. If you have the handoff skill, load it.
