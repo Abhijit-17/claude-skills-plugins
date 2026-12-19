@@ -3,7 +3,7 @@
 ## Steps
 
 1. Stop at a safe point. Do not leave a file half edited.
-2. Write or update the handoff file with all sections of `template.md`. If the user said what the next session will do, write for that.
+2. Write the handoff file again as one whole file, in the order of `template.md`. Take the facts that are still true from the old file and from this session. Drop each section that is not in the template, and merge each fact into its template section (one "Decisions and constraints", one "Next step"; a fact in "Done" is not repeated in "State"). Exception: a folder with its own handoff format keeps its own sections (SKILL.md rule 3). If the user said what the next session will do, write for that.
 3. Write the Next prompt (below) into its section.
 4. Commit as in `checkpoint.md` step 4, when the folder is a git repo. Do not push unless the user or the repo rules say so.
 5. In a claude.ai Project chat, save a copy of the handoff to the Project.
