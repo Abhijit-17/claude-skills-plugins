@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""usage-audit usage_report.py, build 2026-12-19.2. ASD-STE100.
+"""usage-audit usage_report.py, build 2026-12-19.3. ASD-STE100.
 
 Reads the Claude Code transcripts (~/.claude/projects/**/*.jsonl) and prints
 NUMBERS ONLY: estimated cost by model, main chat against sub-agents, cache
@@ -7,11 +7,12 @@ reads against fresh input and cache writes, the largest sessions, mid-session
 model switches, and cache rebuilds after an idle gap. It never prints message
 text, file paths inside messages, or tool input.
 
-Usage: usage_report.py [--days N] [--root DIR] [--json] [--by-project]
+Usage: usage_report.py [--days N] [--root DIR] [--json] [--by-project] [--last N]
   --days N       period, default 7 (by the timestamp of each request)
   --root DIR     default ~/.claude/projects (or $CLAUDE_CONFIG_DIR/projects)
   --json         print the raw numbers as JSON
   --by-project   name the project folder of each large session (folder name only)
+  --last N       one row for each of the last N main sessions (job Setting compare)
 
 The dollar figures use list prices (references/settings.md, 2026-12-19). On a
 subscription they are not a bill; they only rank the causes.
@@ -19,7 +20,7 @@ subscription they are not a bill; they only rank the causes.
 import datetime as dt, glob, json, os, sys
 from collections import defaultdict
 
-BUILD = '2026-12-19.2'
+BUILD = '2026-12-19.3'
 # model prefix: (input $/MTok, output $/MTok, cache-read multiplier)
 PRICES = [('claude-fable', 8.0, 40.0, 0.025), ('claude-mythos', 8.0, 40.0, 0.025),
           ('claude-opus', 4.0, 20.0, 0.05), ('claude-sonnet', 2.0, 10.0, 0.05),
@@ -107,7 +108,11 @@ def report(reqs):
         sessions.append({'project': rs[0]['project'], 'sub': rs[0]['sub'], 'requests': len(rs),
                          'max_context': max(ctx), 'cost': sum(sum(cost(r['model'], r['u']).values()) for r in rs),
                          'model_switches': sw,
-                         'hours': round((rs[-1]['t'] - rs[0]['t']).total_seconds() / 3600, 1)})
+                         'hours': round((rs[-1]['t'] - rs[0]['t']).total_seconds() / 3600, 1),
+                         'start': rs[0]['t'], 'minutes': round((rs[-1]['t'] - rs[0]['t']).total_seconds() / 60, 1),
+                         'models': sorted({r['model'] for r in rs}),
+                         'tokens': {k: sum(r['u'].get(k) or 0 for r in rs) for k in
+                                    ('input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens')}})
     sessions.sort(key=lambda s: -s['cost'])
     main = [s for s in sessions if not s['sub']]
     return {'build': BUILD, 'requests': sum(len(v) for v in sess.values()),
@@ -121,7 +126,7 @@ def report(reqs):
             'model_switches_mid_session': switches,
             'idle_cache_rebuilds': rebuilds, 'idle_rebuild_share': round(rebuild_cost / total, 3),
             'main_sessions_over_200k_context': sum(1 for s in main if s['max_context'] > 200000),
-            'top_sessions': sessions[:5]}
+            'top_sessions': sessions[:5], '_all': sessions}
 
 def text(R, days, by_project):
     pct = lambda x: f'{x * 100:.0f}%'
@@ -152,6 +157,19 @@ def main():
     since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
     R = report(list(requests(root, since)))
     if not R['requests']: sys.exit(f'No requests in the last {days} days under {root}')
+    allsess = R.pop('_all')
+    if '--last' in a:  # job "Setting compare": one row for each of the last N main sessions
+        n = int(a[a.index('--last') + 1])
+        rows = sorted((s for s in allsess if not s['sub']), key=lambda s: s['start'], reverse=True)[:n]
+        print(f'Last {len(rows)} main sessions, newest first (usage_report.py {BUILD}); sub-agent use is not included')
+        print('start (UTC)      | model calls | fresh input | cache read | cache write | output | est. $ | minutes | model')
+        for s in rows:
+            t = s['tokens']
+            print(f"{s['start'].strftime('%Y-%m-%d %H:%M')} | {s['requests']:>11} | {t['input_tokens']:>11,} | "
+                  f"{t['cache_read_input_tokens']:>10,} | {t['cache_creation_input_tokens']:>11,} | {t['output_tokens']:>6,} | "
+                  f"{s['cost']:>6.2f} | {s['minutes']:>7} | {', '.join(s['models'])}"
+                  + (f" | {s['project']}" if '--by-project' in a else ''))
+        return
     if '--by-project' not in a:
         for s in R['top_sessions']: s.pop('project', None)
     print(json.dumps(R, default=str, indent=1) if '--json' in a else text(R, days, '--by-project' in a))

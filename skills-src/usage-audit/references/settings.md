@@ -14,6 +14,7 @@ Written in ASD-STE100. If a name is not in this table, or the date is more than 
 | `subagentPromptCacheTtl` | settings file | `5m`, `1h` | cache lifetime of sub-agents, workflows and background requests (default 5m) | prompt-caching |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | `env` in a settings file | alias or model ID | model of sub-agents that set no model (not Explore and Plan by itself) | sub-agents |
 | `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` | `env` in a settings file | `1` | every sub-agent, teammate and workflow agent on that model (v2.1.257 or later) | sub-agents |
+| `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` | shell or `env` in the user settings (project settings are ignored) | `1` on, `0` off (a `0` anywhere wins) | Code Mode, experimental (v2.1.323 or later) | code-mode |
 | `CLAUDE_CODE_GOAL_CHECKIN_MINUTES` | env | `0` turns idle goal check-ins off | goals | costs |
 | `crossSessionInbound` | settings file | `accept`, `hold`, `refuse` | `hold` stops idle turns from other sessions' messages | costs |
 | `skillOverrides` | settings file | per skill: `on`, `name-only`, `user-invocable-only`, `off` | hide or shorten a skill in the listing | skills |
