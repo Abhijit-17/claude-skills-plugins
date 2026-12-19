@@ -19,7 +19,7 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 - Uncommitted: none. Local only: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-work-automation-interview/SKILL.md (part 3 draft).
 
 ## Done (do not redo)
-- 2026-12-20: spotlight-index-audit 2026-12-20.1 (#28; first build 2026-12-19.1 had a count query that gave 0 everywhere; fixed and self-check added). AB's real run on the home Mac PASS; AB excludes /Users/abhijit/Downloads/WORKSPACE in Search Privacy, then runs the script again (WORKSPACE must show 0, /Applications above 0). In agent-config (install.sh on each Mac). AB uploads the zip.
+- 2026-12-20: spotlight-index-audit 2026-12-20.1 (#28; first build 2026-12-19.1 had a count query that gave 0 everywhere; fixed and self-check added). AB's real run on the home Mac PASS; AB excludes /Users/abhijit/Downloads/WORKSPACE in Search Privacy, and the after-check passed (WORKSPACE gone from the table, /Applications 53, Spotlight CPU 3.1%). In agent-config (install.sh on each Mac). On claude.ai (checked). Office Mac: run it there too.
 - 2026-12-19: new own skill db-query-index-audit 2026-12-19.1 (#21; scripts/sql_log_summary.py). In agent-config (install.sh on each Mac). On claude.ai (checked). Real test on the office Mac (Spring Boot and Oracle repos).
 - 2026-12-19: to-spec build 2026-12-19.1 (#19: job Decisions with defaults, DECISIONS.md); source now in skills-src/to-spec/. On claude.ai (checked).
 - 2026-12-19: new own skill agent-ready-repo-audit 2026-12-19.1 (#14; scripts/suppressions.py). In agent-config (install.sh on each Mac). On claude.ai (checked).
