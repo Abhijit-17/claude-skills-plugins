@@ -15,7 +15,7 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 ## State
 - SkillsPlugins: branch main; last commit = "HANDOFF: P3 teach-from-source 1.3.0 done", pushed.
 - agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config): main; last commit = "teach-from-source 1.3.0", pushed.
-- teach-from-source clone (/Users/abhijit/Downloads/WORKSPACE/GITHUB/SKILLS/teach-from-source, public repo): main is 3 commits ahead of origin (`079d820` 1.2.0 part 1, `b4cfbbc` 1.2.0 part 2, `e0adad8` 1.3.0); NOT pushed: AB decides.
+- teach-from-source clone (/Users/abhijit/Downloads/WORKSPACE/GITHUB/SKILLS/teach-from-source, public repo): main = origin/main = `e0adad8` (1.2.0 and 1.3.0), pushed 2026-12-19 with AB's yes.
 - Uncommitted: none. Local only: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-work-automation-interview/SKILL.md (part 3 draft).
 
 ## Done (do not redo)
@@ -28,7 +28,7 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 - Found the install target for Claude Code and Codex: agent-config. Synced 24 skills, removed agent-switch, AGENTS.md section 4 uses handoff (`d889698`). codex-uploads/ removed (`b49f514`). Rule text in AGENTS.md; ~/.claude/CLAUDE.md has only the import line (checked).
 
 ## Next step
-First check that the claude.ai copy of teach-from-source is 1.3.0 (equal to the zip; AB uploads it), and ask AB about a push of the clone. Then make the one-line table of the unlisted handoffs (Q6) for AB to pick from. Also open: the 2 Project copies of managed-skills.md are behind (the file is too big for one read; find another way).
+Make the one-line table of the unlisted handoffs (Q6) for AB to pick from. Also open: the 2 Project copies of managed-skills.md are behind (the file is too big for one read; find another way).
 
 ## Read order
 1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry, repo rules, "Install targets".
@@ -60,7 +60,7 @@ First check that the claude.ai copy of teach-from-source is 1.3.0 (equal to the 
     Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins. Connect it, /Users/abhijit/Downloads/WORKSPACE/ContentTriage and /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync.
     1. Read /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/HANDOFF.md first, then the files in its "Read order".
     2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins and in HomeOfficeSync/agent-config (see "State"). If the result does not match "State", tell me the difference before you change files.
-    3. Continue from "Next step": check the teach-from-source upload, then show me the table of unlisted handoffs.
+    3. Continue from "Next step": show me the table of unlisted handoffs.
     Done means: the table of unlisted handoffs is shown to me, then each open part in "Decisions and constraints" is built or dropped by me; each is committed and pushed in both repos, recorded in the 3 copies of managed-skills.md, and I have the zip.
     Stop and ask me only if: a choice has no clear answer; a step is destructive; a change is outside the part.
     Keep HANDOFF.md current after each part. If you have the handoff skill, load it.
@@ -75,4 +75,4 @@ First check that the claude.ai copy of teach-from-source is 1.3.0 (equal to the 
 - 2026-12-19 Claude home: new order P1 to P3 (AB); P1 content-triage 2026-12-19.1 built, committed and pushed in both repos.
 - 2026-12-19 Claude home: P2 handoff 2026-12-19.1 (auto-handoff hooks) built, committed and pushed in both repos.
 - 2026-12-19 Claude home: live hook test PASSED (AB); fix 2026-12-19.2 built, committed and pushed.
-- 2026-12-19 Claude home: P3 teach-from-source 1.3.0 approved (C1 to C5) and built; agent-config and SkillsPlugins pushed; clone not pushed.
+- 2026-12-19 Claude home: P3 teach-from-source 1.3.0 approved (C1 to C5) and built; agent-config and SkillsPlugins pushed; on claude.ai (checked); public repo pushed (`e0adad8`).
