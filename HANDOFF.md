@@ -1,60 +1,68 @@
 # HANDOFF
 Folder: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins
 Machine: home Mac
-Last agent: Claude (claude.ai Project chat "Skills Plugins and More", Mac folder connected)
-Updated: 2026-12-13 16:30, IST (UTC+5:30)
+Last agent: Claude (claude.ai Project "Skills Plugins and More", Mac folders connected)
+Updated: 2026-12-19 06:00, IST (UTC+5:30)
 Status: in progress
 
 ## Goal
-Do the 9 parts of /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-all.md in order, one at a time. For each part: read its handoff, compare with the installed skills (managed-skills.md), show AB the risky needs and the draft or diff before saving, commit after each part. AB uploads each zip to claude.ai himself.
-Done means: all 9 parts are built (or decided against by AB), committed, pushed with AB's yes, and recorded in the 3 copies of managed-skills.md.
+Finish the open parts of two work lists from the Content Triage project, one part at a time:
+/Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-all.md (parts 3 to 9) and
+/Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-21-skillsplugins-all.md (parts 8 to 10).
+For each part: read its handoff, check overlap with managed-skills.md, show AB the risky needs and the draft, save only after a yes, test, commit.
+Done means: each open part is built (or dropped by AB), committed in SkillsPlugins and agent-config, pushed with AB's yes, and recorded in the 3 copies of managed-skills.md; AB has the zip.
 
 ## State
-- Branch: main   Last commit: the handoff commit of part 2 (see `git log -1`); part 1 is `be12ec7`.
-- Uncommitted changes: none in tracked files.
+- SkillsPlugins: branch main, last commit `b49f514` = origin/main; then the handoff commit of 2026-12-19 (not pushed).
+- agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config): main, `d889698` = origin/main.
+- Uncommitted: none. Local only: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-work-automation-interview/SKILL.md (part 3 draft).
 
 ## Done (do not redo)
-- Part 1: retro-to-checks build 2026-12-13.1, commit `be12ec7`, pushed, on claude.ai (SHA-256 checked).
-- Part 2: became the merged own skill `handoff` 2026-12-13.1 (replaces the Matt Pocock handoff, agent-switch and the task-handover-prompt draft; decided with AB in a grilling session). 6 automatic test cases passed (results: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-handoff/results.md). Codex bundle rebuilt. `codex-uploads/` committed.
+- 2026-11-21 list, parts 1 to 7: content-triage fixes, verify-skill-setup Stop hook, subagent-fold-audit, retro-to-checks, tech-adoption-spike, whiteboard-defense, invent-work (all built 2026-11-22/23).
+- 2026-11-25 list, part 1: retro-to-checks 2026-12-13.1 (`be12ec7`), on claude.ai.
+- 2026-11-25 list, part 2: became the merged skill `handoff` 2026-12-13.1 (`86df16b`), on claude.ai; agent-switch retired.
+- Found the install target for Claude Code and Codex: agent-config. Synced 24 skills, removed agent-switch, AGENTS.md section 4 uses handoff (`d889698`). codex-uploads/ removed (`b49f514`). Rule text in AGENTS.md; ~/.claude/CLAUDE.md has only the import line (checked).
 
 ## Next step
-Part 3: read /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-work-automation-interview.md, check overlap with the installed skills, and show AB the draft and the risky needs before saving.
+Part 3 of the 2026-11-25 list (work-automation-interview): AB has the draft (shown 2026-12-13) but has not approved it. Show it again from the local-only file above, get a yes for the draft and the 4 automatic test runs, then build.
 
 ## Read order
-1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry and repo rules (local only).
-2. /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-all.md : the 9-part order.
+1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry, repo rules, "Install targets".
+2. /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-all.md : order of parts 3 to 9.
+3. /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-21-skillsplugins-all.md : parts 8 to 10 (full text inside).
 
 ## Decisions and constraints
-- AB uploads zips to claude.ai and the Codex bundle to Codex himself. Never upload.
-- Never push without AB's yes. Never push the ContentTriage data folder.
-- Open: /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-13-skillsplugins-retro-to-checks-review-comments.md (review-history mode for retro-to-checks): do after part 9.
+- Open, in order: 2026-11-25 parts 3 work-automation-interview, 4 comment-triage (overlaps retro-to-checks Step 8), 5 state-machine-extract (AB: minimal skill or fold into codebase-design), 6 test-gap-filler, 7 file-token-limit-hook, 8 security-audit-team (do not build the old draft; read github.com/cloudflare/security-audit-skill first; AB decides), 9 life-interview-to-memory. Then 2026-11-21 parts 8 work-to-post, 9 home-repo-setup (check overlap with agent-config, which is already a home repo), 10 teach-from-source change list (Jane Street tutor; AB's own skill).
+- Also open: retro-to-checks review-history mode (/Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-12-13-skillsplugins-retro-to-checks-review-comments.md); open audit of retro-to-checks against Matt Pocock's /retro skill. About 30 newer handoffs of 2026-12-11 to 2026-12-13 are in the same handoffs folder and are not in any list yet: ask AB.
+- After each build: copy the skill folder into agent-config/skills/<name>/, commit there; a new skill needs install.sh on each Mac. AB uploads zips to claude.ai. Never push without AB's yes.
 
 ## Do not
-- Do not forget agent-config: after each new build, copy the skill folder into /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config/skills/<name>/, commit there, push with AB's yes (rule in managed-skills.md, "Install targets").
-- Do not use `tools/git-agent.sh commit` when other files are staged: it runs a plain `git commit` and takes them too. Use `git commit --only -- <paths>`.
-- Do not run check-skills.py with `uv --python 3.13` in the desktop VM (no Python 3.13 offline). Use `python3` (3.10 with PyYAML).
-- check-skills.py with an old-zip folder reports FAIL "same file list" when a skill gets new files on purpose; run it also without the third argument.
+- Do not use tools/git-agent.sh commit while other files are staged; use `git commit --only -- <paths>`.
+- Do not run check-skills.py with uv in the desktop VM; use python3 (3.10 with PyYAML). Run it also without the old-zip argument when a skill gets new files on purpose.
+- Do not unzip into ~/.claude/skills or ~/.agents/skills: they are links into agent-config.
+- Ask for delete permission on each repo folder again after a reconnect.
 
 ## How to check
-- `git -C /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins status -sb` : `## main...origin/main`, no changes.
-- `python3 prompt-audit-2026-10-20/report/check-skills.py <src> /tmp/x` from the folder : `Result: ALL PASS`.
+- `git -C /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins status -sb` and the same for agent-config: `## main...origin/main`.
+- `python3 /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/prompt-audit-2026-10-20/report/check-skills.py <src> /tmp/x` : `Result: ALL PASS`.
 
 ## Suggested skills
 - handoff : checkpoints and the Next prompt. Without it: update this file after each part.
-- skill-creator : building and testing a new skill. Without it: 2 test cases, with and without the skill.
+- skill-creator : build and test a new skill. Without it: 2 automatic cases, with and without the skill.
 
 ## Next prompt
-    Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins (connect it, and connect /Users/abhijit/Downloads/WORKSPACE/ContentTriage).
+    Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins. Connect it, /Users/abhijit/Downloads/WORKSPACE/ContentTriage and /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync.
     1. Read /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/HANDOFF.md first, then the files in its "Read order".
-    2. Check the state: git status -sb and git log -3 --oneline. If the result does not match "State", tell me the difference before you change files.
-    3. Continue from "Next step": part 3, work-automation-interview.
-    Done means: part 3 is built, tested, committed, and recorded in the 3 copies of managed-skills.md; I have the zip.
+    2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins and in HomeOfficeSync/agent-config. The last commits are the 2026-12-19 handoff commit and d889698. If the result does not match "State", tell me the difference before you change files.
+    3. Continue from "Next step": part 3 of the 2026-11-25 list, work-automation-interview. Show me the draft and the risky needs again, and wait for my yes.
+    Done means: each open part in "Decisions and constraints" is built or dropped by me, committed in both repos, pushed with my yes, recorded in the 3 copies of managed-skills.md, and I have the zip.
     Stop and ask me only if: a choice has no clear answer; a step is destructive; a change is outside the part.
-    Keep HANDOFF.md current after each step that changes files. If you have the handoff skill, load it.
+    Keep HANDOFF.md current after each part. If you have the handoff skill, load it.
     End the run with three headings: Blocked on me, Changed, Found.
 
 ## Log
-- 2026-12-11 Claude home: prompt audit (4 skills rebuilt, `3490abf`); git-agent.sh fix `cf18ecd`; pushed.
-- 2026-12-13 12:00 Claude home: part 1, retro-to-checks 2026-12-13.1, `be12ec7`, pushed by AB.
-- 2026-12-13 16:30 Claude home: part 2, merged skill handoff 2026-12-13.1; pushed.
-- 2026-12-13 20:15 Claude home: found agent-config (Claude Code and Codex read skills from it); synced 24 skills, removed agent-switch (`d889698` there); removed codex-uploads/ here.
+- 2026-12-11 Claude home: prompt audit (`3490abf`); git-agent.sh fix (`cf18ecd`).
+- 2026-12-13 Claude home: part 1 retro-to-checks (`be12ec7`); part 2 merged skill handoff (`86df16b`).
+- 2026-12-13 Claude home: agent-config found and synced (`d889698`); codex-uploads/ removed (`b49f514`); all pushed.
+- 2026-12-13 Claude home: part 3 draft shown, not approved; session paused.
+- 2026-12-19 Claude home: took over, wrote this handoff.
