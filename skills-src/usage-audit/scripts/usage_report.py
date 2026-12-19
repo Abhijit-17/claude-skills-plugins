@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""claude-usage-audit usage_report.py, build 2026-12-19.1. ASD-STE100.
+"""usage-audit usage_report.py, build 2026-12-19.2. ASD-STE100.
 
 Reads the Claude Code transcripts (~/.claude/projects/**/*.jsonl) and prints
 NUMBERS ONLY: estimated cost by model, main chat against sub-agents, cache
@@ -19,7 +19,7 @@ subscription they are not a bill; they only rank the causes.
 import datetime as dt, glob, json, os, sys
 from collections import defaultdict
 
-BUILD = '2026-12-19.1'
+BUILD = '2026-12-19.2'
 # model prefix: (input $/MTok, output $/MTok, cache-read multiplier)
 PRICES = [('claude-fable', 8.0, 40.0, 0.025), ('claude-mythos', 8.0, 40.0, 0.025),
           ('claude-opus', 4.0, 20.0, 0.05), ('claude-sonnet', 2.0, 10.0, 0.05),

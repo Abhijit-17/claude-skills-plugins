@@ -1,13 +1,13 @@
 ---
-name: claude-usage-audit
+name: usage-audit
 description: Find what uses the user's Claude Code limit (model and effort, sub-agents, loops and goals, chat size, cache misses, fixed context and tools) from /usage, /context and the local transcripts, and propose fixes ranked by effect, with a before-and-after measure. Use when the user hits a usage limit or a weekly limit early, asks "where does my limit go", "why is my usage so high", "audit my Claude usage", "trim my context", "my session starts with too many tokens", or once a month, even if the user does not name the skill.
 license: MIT
 metadata:
-  build: "2026-12-19.1"
-  source: "youtube.com/watch?v=H2nWsau3ItE (Nate Herk; content-triage S-20261203-2) with 4 Tips of 2026-12-19; merged with the context-diet Proposal S-20261125-3 (x.com/mattpocockuk/status/2074464823232888987). Setting names checked in code.claude.com/docs (prompt-caching, costs, settings-reference, sub-agents, skills) on 2026-12-19."
+  build: "2026-12-19.2"
+  source: "Build 2026-12-19.2: renamed from claude-usage-audit (claude.ai refuses the word claude in a skill name). youtube.com/watch?v=H2nWsau3ItE (Nate Herk; content-triage S-20261203-2) with 4 Tips of 2026-12-19; merged with the context-diet Proposal S-20261125-3 (x.com/mattpocockuk/status/2074464823232888987). Setting names checked in code.claude.com/docs (prompt-caching, costs, settings-reference, sub-agents, skills) on 2026-12-19."
 ---
 
-# Claude usage audit
+# Usage audit
 
 Find where the user's Claude Code usage goes, and propose the changes with the largest effect. Written in ASD-STE100.
 
