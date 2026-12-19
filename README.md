@@ -6,6 +6,7 @@ The Claude skills and tools that I use on Claude desktop, Claude cloud sessions,
 
 | Path | What it is |
 |---|---|
+| `skills/claude-usage-audit.zip` | My skill (build 2026-12-19.1): find what uses my Claude Code limit (model and effort, sub-agents, loops and goals, chat size, cache misses, fixed context) from `/usage`, `/context` and a numbers-only transcript report (`scripts/usage_report.py`), and propose fixes ranked by cost, with a before-and-after measure. Second job "Context diet": a smaller start context with flags and `skillOverrides` (a deny list only if a test shows a saving). Proposes setting changes; writes only after a yes, with a backup. |
 | `skills/` | Skill zips. Upload in claude.ai: **Customize > Skills**. |
 | `skills/grill-with-docs.zip`, `grilling.zip`, `domain-modeling.zip`, `codebase-design.zip`, `improve-codebase-architecture.zip`, `two-axis-review.zip`, `pr.zip` | Adapted Matt Pocock skills, build 2026-10-30.1; `domain-modeling` is build 2026-11-30.1 (upstream `2b7ab8c`). |
 | `skills/tdd.zip`, `diagnosing-bugs.zip`, `to-spec.zip`, `to-tickets.zip`, `implement.zip` | Adapted Matt Pocock skills (build 2026-11-13.2; diagnosing-bugs 2026-12-11.1 adds a fact-and-hypothesis method; to-spec 2026-12-11.1; to-tickets 2026-11-30.2): test-first work, a diagnosis loop for bugs, and the flow from a discussion to a spec, to tickets, to code. The tracker is local Markdown in `.scratch/` by default. They use the 8 skills in the row above. |
