@@ -15,7 +15,7 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 ## State
 - SkillsPlugins: branch main; last commit = "HANDOFF: P3 teach-from-source 1.3.0 done", pushed.
 - agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config): main; last commit = "teach-from-source 1.3.0", pushed.
-- teach-from-source clone (/Users/abhijit/Downloads/WORKSPACE/GITHUB/SKILLS/teach-from-source, public repo): main = origin/main = `e0adad8` (1.2.0 and 1.3.0), pushed 2026-12-19 with AB's yes.
+- teach-from-source clone (/Users/abhijit/Downloads/WORKSPACE/GITHUB/SKILLS/teach-from-source, public repo): main = origin/main = `e0adad8` (1.2.0 and 1.3.0), pushed 2026-12-19 with AB's yes. Tag and release v1.3.0 published (AB), asset checked.
 - Uncommitted: none. Local only: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-work-automation-interview/SKILL.md (part 3 draft).
 
 ## Done (do not redo)
@@ -75,4 +75,4 @@ Make the one-line table of the unlisted handoffs (Q6) for AB to pick from. Also 
 - 2026-12-19 Claude home: new order P1 to P3 (AB); P1 content-triage 2026-12-19.1 built, committed and pushed in both repos.
 - 2026-12-19 Claude home: P2 handoff 2026-12-19.1 (auto-handoff hooks) built, committed and pushed in both repos.
 - 2026-12-19 Claude home: live hook test PASSED (AB); fix 2026-12-19.2 built, committed and pushed.
-- 2026-12-19 Claude home: P3 teach-from-source 1.3.0 approved (C1 to C5) and built; agent-config and SkillsPlugins pushed; on claude.ai (checked); public repo pushed (`e0adad8`).
+- 2026-12-19 Claude home: P3 teach-from-source 1.3.0 approved (C1 to C5) and built; agent-config and SkillsPlugins pushed; on claude.ai (checked); public repo pushed (`e0adad8`); release v1.3.0 published by AB and checked.
