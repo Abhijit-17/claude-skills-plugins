@@ -1,0 +1,10 @@
+# Job: Policy (which kinds of change need 0, 1 or 2 people)
+
+Written in ASD-STE100. A review queue cannot keep up when each change needs a person. A policy decides, for one repo, which kinds of change need more human input. This job writes a proposal only. To apply it (for example in an approvals file of the repo) is the user's decision.
+
+1. **Outcomes, not comments.** Collect the changes that went wrong in the last 12 months: incidents that hurt users and the changes that caused them (from the user or the postmortems), reverts, fixes, and blocked releases. Run `scripts/regrets.py` for the reverts and fixes in git history.
+2. **Describe the system** with the user, in a short text: the product, the risky areas, the areas where a fault costs much to fix, and the paths that always need a person (for example billing, user data, security, sign-in, credentials, compliance).
+3. **Test the description on history.** For past changes, decide with the description alone: does this change need more human input? Compare with step 1. Report recall (the share of bad changes that the rule caught) and precision (the share of flagged changes that were bad). Keep a held-out part of history that you look at only once, at the end. A rule with many branches often catches much but flags too much; a short description that a model reads is often better.
+4. **Propose the lanes:** 0 people (only where the policy allows it, and never on the always-human paths), 1 person (lower risk, all checks green; usually the person who asked for the change), 2 people (high risk). Re-approval only when the intent or the shape of the change changes, not after each push. Where the risk is high because of the design, propose a design change that makes it smaller.
+5. **The daily check.** Define what to look at each day (incidents, reverts, fixes, blocked releases), the baselines (for example reverts per 1,000 changes), and the change in a baseline that starts a review of the policy.
+6. **Report:** the system description, the recall and precision on the held-out set, the lanes with their always-human paths, and the daily check.
