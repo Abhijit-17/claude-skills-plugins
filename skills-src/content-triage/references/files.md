@@ -85,7 +85,7 @@ An item with Paired Proposals is still one line. It has two more fields:
 | `flags` | any of `no_transcript`, `link_not_read`, `injection`, `repeat`, `part_read` (only parts of a long transcript were read; see reading.md), `fast_triage` (scored from the title and the start of the text only; see run.md Step 6), `refs_not_read` (a link that the author relies on was not read; see `refs`) |
 | `refs` | Optional. The reference check ([reading.md](reading.md), "References of an item"). A list of strings: `read: <url>` or `not read: <url> (<reason>)`. `[]` = no link is relied on. A missing field (older lines) = not checked. Only an item with a Learn or Skill-bucket Proposal has it |
 | `track` | Optional (ADR 0012). `learning` or `efficiency`; a missing field = no Track. At most one Track for each item. Older lines have no `track` and stay valid |
-| `note` | free text, for example the reject reason, "repeat of yt:...", "also a Mindset idea", "tip used in S-...", "setting C-..." |
+| `note` | free text, for example the reject reason, "repeat of yt:...", "also a Mindset idea", "tip used in S-...", "tip left out: <reason>", "setting C-..." |
 
 A Short Read item has `status` = `done`. The read's own state (kept, dropped, revisits) is in its read file. After `promote <key> skill`, a Mindset item has both `read` and `proposal`; then `status` is the status of the Proposal (ADR 0006).
 

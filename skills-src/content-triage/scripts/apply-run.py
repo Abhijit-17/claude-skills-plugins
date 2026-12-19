@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""content-triage apply-run.py, build 2026-12-19.1. ASD-STE100.
+"""content-triage apply-run.py, build 2026-12-19.2. ASD-STE100.
 
 The model gives one JSON file of triage results. This script writes the files:
 the Seen Ledger, the Cursors, the Short Read files, the day file, the Markdown
@@ -17,7 +17,7 @@ Each file goes to <name>.tmp, then a rename. Python 3.8 or later, no packages.
 """
 import json, os, re, sys, glob, datetime as dt
 
-BUILD = '2026-12-19.1'
+BUILD = '2026-12-19.2'
 DEFAULTS = {
     'digest_read_minutes': 10, 'catch_up': 'no', 'proposal_expiry_days': 30,
     'max_carry_lines': 20, 'max_open_points': '', 'first_run_max_items_per_source': 10,
@@ -325,8 +325,10 @@ def render(D, date):
     write(f'{D}/digests/{date}.md', '\n'.join(S).rstrip() + '\n')
 
 def tips(L, track):
-    """A Weak Fit item with a Track is a tip. A tip is used when its note has 'tip used in S-'."""
-    return [o for o in L if o.get('track') == track and o.get('status') == 'weak' and 'tip used in ' not in (o.get('note') or '')]
+    """A Weak Fit item with a Track is a tip. A tip is out of the count when its note has
+    'tip used in S-' or 'tip left out: <reason>'. The status stays 'weak', so promote still works."""
+    return [o for o in L if o.get('track') == track and o.get('status') == 'weak'
+            and not any(m in (o.get('note') or '') for m in ('tip used in ', 'tip left out: '))]
 
 def tracks_body(c, L, day, byk):
     out = []
