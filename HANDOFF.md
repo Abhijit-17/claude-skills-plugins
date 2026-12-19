@@ -30,7 +30,7 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 - Found the install target for Claude Code and Codex: agent-config. Synced 24 skills, removed agent-switch, AGENTS.md section 4 uses handoff (`d889698`). codex-uploads/ removed (`b49f514`). Rule text in AGENTS.md; ~/.claude/CLAUDE.md has only the import line (checked).
 
 ## Next step
-Check the claude.ai copy of usage-audit (AB uploads it) and AB's real-log test of usage_report.py. Then the one-line table of the unlisted handoffs (Q6) for AB to pick from (AB comes back to it later). Also open: the 2 Project copies of managed-skills.md are behind (the file is too big for one read; find another way).
+The one-line table of the unlisted handoffs (Q6) for AB to pick from (AB comes back to it later). Also open: the 2 Project copies of managed-skills.md are behind (the file is too big for one read; find another way).
 
 ## Read order
 1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry, repo rules, "Install targets".
@@ -62,7 +62,7 @@ Check the claude.ai copy of usage-audit (AB uploads it) and AB's real-log test o
     Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins. Connect it, /Users/abhijit/Downloads/WORKSPACE/ContentTriage and /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync.
     1. Read /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/HANDOFF.md first, then the files in its "Read order".
     2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins and in HomeOfficeSync/agent-config (see "State"). If the result does not match "State", tell me the difference before you change files.
-    3. Continue from "Next step": check the usage-audit upload and test, then the table of unlisted handoffs.
+    3. Continue from "Next step": the table of unlisted handoffs.
     Done means: the table of unlisted handoffs is shown to me, then each open part in "Decisions and constraints" is built or dropped by me; each is committed and pushed in both repos, recorded in the 3 copies of managed-skills.md, and I have the zip.
     Stop and ask me only if: a choice has no clear answer; a step is destructive; a change is outside the part.
     Keep HANDOFF.md current after each part. If you have the handoff skill, load it.
@@ -79,4 +79,4 @@ Check the claude.ai copy of usage-audit (AB uploads it) and AB's real-log test o
 - 2026-12-19 Claude home: live hook test PASSED (AB); fix 2026-12-19.2 built, committed and pushed.
 - 2026-12-19 Claude home: P3 teach-from-source 1.3.0 approved (C1 to C5) and built; agent-config and SkillsPlugins pushed; on claude.ai (checked); public repo pushed (`e0adad8`); release v1.3.0 published by AB and checked.
 - 2026-12-19 Claude home: content-triage 2026-12-19.2 (left-out Tips) built, committed and pushed in both repos; on claude.ai (checked).
-- 2026-12-19 Claude home: new skill usage-audit 2026-12-19.1 (context-diet merged in) built, committed and pushed in both repos.
+- 2026-12-19 Claude home: new skill usage-audit (context-diet merged in) built and pushed; renamed from claude-usage-audit (2026-12-19.2); on claude.ai (checked); real-log test PASS (AB).
