@@ -19,6 +19,8 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 - Uncommitted: none. Local only: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-work-automation-interview/SKILL.md (part 3 draft).
 
 ## Done (do not redo)
+- 2026-12-19: agent-config-audit build 2026-12-19.2 (an AWS key ID in a signed URL is a low finding). AB uploads the zip.
+- 2026-12-19: GSD removed from the home Mac (9 hook entries, 81 files and folders moved to ~/.claude-gsd-removed-20261219-191530; AB tested: PASS). Office Mac: run agent-config/claude/tools/remove_gsd.py after the next copy. The AWS key ID finding was GitHub's (a Git LFS signed URL): nothing to rotate.
 - 2026-12-19: new own skill agent-config-audit 2026-12-19.1 (#1, with #2 unattended-run-guardrails merged in as job "Unattended run"; AB's condition: settings, MCP configs and transcripts are read only through scripts that remove secrets). In agent-config (install.sh on each Mac). On claude.ai (checked). `~/.claude` test PASS (AB, home Mac): no secret values in the output.
 - 2026-12-19: retro-to-checks build 2026-12-19.1: jobs Text audit (#4 context-text-ablation), Review history (retro-to-checks-review-comments with the Uber incidents Proposal), Friction log (#15 agent-friction-log); AB approved. In agent-config. On claude.ai (checked). Real test deferred by AB: no repo with 100 or more review comments yet; test Review history when one exists, and Friction log on one real agent task.
 - 2026-12-19: handoff build 2026-12-19.3 (the hook finds a recorded handoff file in a subfolder); on claude.ai (checked).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""agent-config-audit scan_secrets.py, build 2026-12-19.1. ASD-STE100.
+"""agent-config-audit scan_secrets.py, build 2026-12-19.2. ASD-STE100.
 
 Search files for secrets and report FILE, LINE and KIND only. It never prints
 a secret value, not even a part of it.
@@ -37,8 +37,8 @@ def scan(path):
     """Yield (line number, kind). Never the value."""
     with open(path, encoding='utf-8', errors='replace') as f:
         for n, line in enumerate(f, 1):
-            for kind, rx in RX:
-                if rx.search(line): yield n, kind; break
+            for kind, rx in RX:  # all kinds on the line, so a real key next to a signed URL is not hidden
+                if rx.search(line): yield n, kind
 
 def git_root(path):
     try:
@@ -73,11 +73,13 @@ def main():
         except OSError: unread.append(p)
     unignored = [p for p in files(paths) if CHECK_IGNORED.search(p.replace(os.sep, '/'))
                  and not EXAMPLE.search(p) and not_ignored(p)]
-    print(f'scan_secrets.py 2026-12-19.1: {count} files searched; values are never shown')
+    print(f'scan_secrets.py 2026-12-19.2: {count} files searched; values are never shown')
     for p, hits in sorted(found.items()):
-        kinds = sorted({k for _, k in hits})
-        lines = ', '.join(str(n) for n, _ in hits[:10]) + (f' and {len(hits) - 10} more' if len(hits) > 10 else '')
-        print(f'- {p}: {"; ".join(kinds)} (line {lines})')
+        by_line = {}
+        for n, k in hits: by_line.setdefault(n, []).append(k)
+        shown = [f'line {n}: {", ".join(ks)}' for n, ks in list(by_line.items())[:10]]
+        more = f'; and {len(by_line) - 10} more lines' if len(by_line) > 10 else ''
+        print(f'- {p}: ' + '; '.join(shown) + more)
     for p in unignored: print(f'- NOT IGNORED BY GIT: {p} (add it to .gitignore; if git tracks it, remove it from the index and rotate its secrets)')
     for p in skipped: print(f'- not checked (larger than {max_mb:g} MB): {p}')
     for p in unread: print(f'- not checked (cannot read): {p}')

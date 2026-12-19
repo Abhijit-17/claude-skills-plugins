@@ -3,8 +3,8 @@ name: agent-config-audit
 description: Read-only audit of the Claude Code setup of a repo and of the user's machine (hooks, MCP servers, plugins, skills, startup commands, secrets in local settings and stored transcripts, broad allow rules), with every secret value masked; and a check before a run with no person present (scheduled, overnight, "don't ask me questions") that proposes guards. Use before trusting a new repo, skill or plugin, before a scheduled or unattended agent run, once a month on the user's own repos, or when the user asks "is my Claude Code setup safe", even if the user does not name the skill.
 license: MIT
 metadata:
-  build: "2026-12-19.1"
-  source: "youtube.com/watch?v=gjOl20e2ZZ4 (DIY Smart Code; content-triage S-20261130-3) and youtube.com/watch?v=5Yco9lHkNG8 (Nate Herk; S-20261130-2, merged as job Unattended run). Own text; the third-party agent-config-audit skill was not used. Setting names checked in code.claude.com/docs (settings-reference, hooks, permissions, permission-modes) on 2026-12-19."
+  build: "2026-12-19.2"
+  source: "youtube.com/watch?v=gjOl20e2ZZ4 (DIY Smart Code; content-triage S-20261130-3) and youtube.com/watch?v=5Yco9lHkNG8 (Nate Herk; S-20261130-2, merged as job Unattended run). Own text; the third-party agent-config-audit skill was not used. Setting names checked in code.claude.com/docs (settings-reference, hooks, permissions, permission-modes) on 2026-12-19. Build 2026-12-19.2: an AWS key ID in a signed URL is a low finding (a false alarm in AB's own audit, a Git LFS download link)."
 ---
 
 # Agent config audit
