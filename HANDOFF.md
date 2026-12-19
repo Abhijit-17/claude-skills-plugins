@@ -19,8 +19,8 @@ Done means: each open part is built (or dropped by AB), committed in SkillsPlugi
 - Uncommitted: none. Local only: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/skills-work/2026-12-13.1-work-automation-interview/SKILL.md (part 3 draft).
 
 ## Done (do not redo)
-- 2026-12-19: new own skill my-open-work 2026-12-19.1 (#9 with #10 dream-queue merged in); config on each Mac at ~/.config/my-open-work/config.md (home: LEARNING, ContentTriage, BrainDump; plan folder WORKSPACE/daily). In agent-config (install.sh on each Mac). AB uploads the zip; first real run: "wrap up" one evening, "my open work" the next morning.
-- 2026-12-19: tdd build 2026-12-19.1 (#7 agent-proof test rules; #8 property hunt in properties.md, with 6 ideas from Cursor's pstack formal-verification skill); source now in skills-src/tdd/. AB uploads the zip.
+- 2026-12-19: new own skill my-open-work 2026-12-19.1 (#9 with #10 dream-queue merged in); config on each Mac at ~/.config/my-open-work/config.md (home: LEARNING, ContentTriage, BrainDump; plan folder WORKSPACE/daily). In agent-config (install.sh on each Mac). On claude.ai (checked). First real run: "wrap up" one evening, "my open work" the next morning.
+- 2026-12-19: tdd build 2026-12-19.1 (#7 agent-proof test rules; #8 property hunt in properties.md, with 6 ideas from Cursor's pstack formal-verification skill); source now in skills-src/tdd/. On claude.ai (checked).
 - 2026-12-19: diagnosing-bugs build 2026-12-19.1 (#6: code read last, control run, cited objections, first-layer data source); source now in skills-src/diagnosing-bugs/. On claude.ai (checked).
 - 2026-12-19: usage-audit build 2026-12-19.3: job Setting compare (#3 code-mode-compare merged in), usage_report.py --last N. On claude.ai (checked). Real off/on test waits for AB's terminal.
 - 2026-12-19: agent-config-audit build 2026-12-19.2 (an AWS key ID in a signed URL is a low finding). On claude.ai (checked).
