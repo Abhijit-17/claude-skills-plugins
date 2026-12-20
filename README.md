@@ -31,6 +31,7 @@ The Claude skills and tools that I use on Claude desktop, Claude cloud sessions,
 | `skills-src/handoff/`, `skills-src/retro-to-checks/`, and the other `skills-src/` folders | Sources of my skills. |
 | Claude Code and Codex | Not installed from this repo. My private repo agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config, github.com/Abhijit-17/agent-config) holds a copy of each skill in `skills/<name>/`, and its `install.sh` links them into `~/.claude/skills/` and `~/.agents/skills/` on both Macs. After each new build here, copy the skill folder there. |
 | `skills/invent-work.zip` | My skill: for a team with no roadmap, collect evidence from documents (postmortems, costs, toil, interviews, OKRs, notes), write candidate work items with a source quote each, rank them on two axes, warn about the loudest signal, and write one report. I decide. |
+| `docs/prompts/` | Prompts that I keep as text and not as a skill (life-interview-to-memory). |
 | `skills-src/decompile-java-artifact/` | Source of the decompile skill. |
 | `skills-src/content-triage/`, `content-triage/` | Source of the content-triage skill, and its design glossary and ADRs. |
 | `install-rea-mac.sh` | Installs the REA server on a Mac for Claude Desktop and Claude Code. |
