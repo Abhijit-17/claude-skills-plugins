@@ -3,17 +3,17 @@ name: two-axis-review
 description: "Two-axis review of the changes since a fixed point (commit, branch, tag, or merge-base): Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue or spec asked for?). Runs the two reviews separately and reports them side by side. Use when the user asks for two-axis-review by name, asks to review a branch, a PR or work in progress against its spec or the repo's standards, or asks to \"review since X\". Also use it when an agent says that a coding task is done, to make the change ready for review (clean-up pass, split diff size, a fresh review with proofs, the result opened where the user judges it). This is not the built-in /code-review bug review."
 license: MIT
 metadata:
-  upstream: mattpocock/skills@7739eae skills/engineering/code-review
+  upstream: mattpocock/skills@6634aff skills/engineering/code-review
   renamed_from: code-review
-  build: "2026-12-19.1"
+  build: "2026-12-20.2"
   additions: "Local, not upstream: REVIEW-READY.md and scripts/diff_split.py, job Review ready (after youtube.com/watch?v=-ZQHi-OiED0, Lucas Meyer; content-triage S-20261212-1, merged in place of the skill review-ready-handoff)"
 ---
 
-Read [RUNTIME.md](RUNTIME.md) first. Skip it only if you already read a RUNTIME.md with the line `Build: 2026-12-19.1` in this session. If no git repo is in your working folder, get one (RUNTIME.md section 4) before step 1.
+Read [RUNTIME.md](RUNTIME.md) first. Skip it only if you already read a RUNTIME.md with the line `Build: 2026-12-20.2` in this session. If no git repo is in your working folder, get one (RUNTIME.md section 4) before step 1.
 
 **An agent says that a coding task is done, and the change is not reviewed yet:** do the job in [REVIEW-READY.md](REVIEW-READY.md). It uses the process below in its step 3.
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Two-axis review of the changes since a fixed point the user supplies, with the work that is not committed yet:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
@@ -30,9 +30,9 @@ Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main
 
 First apply the shallow-clone rule in RUNTIME.md section 4. If it fetched the fixed point as `origin/<fixed-point>`, use that name from here on.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+Find the base once: `git merge-base <fixed-point> HEAD`. The changes are `git diff <base>` (committed, staged and unstaged work) plus the untracked files (`git ls-files --others --exclude-standard`, run at the repo root). List the commits with `git log <fixed-point>..HEAD --oneline`. (Do not use `git diff --merge-base`: git before 2.30 does not have it.) If an untracked file looks like a secret or private data, do not read it: name it to the user.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside the two reviews.
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and that there are changes (a diff or an untracked file). A bad ref or no change should fail here, not inside the two reviews.
 
 ### 2. Identify the spec source
 
@@ -77,13 +77,13 @@ In Parallel and One at a time modes, start every sub-agent with a fresh context 
 
 **Standards brief** (the sub-agent prompt, or your own brief in No sub-agents mode) should include:
 
-- The full diff command and commit list.
+- The diff command, the list of untracked files, and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (a sub-agent has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. The report goes into the final review as it is, so give only the findings, with no preamble and no summary."
 
 **Spec brief** should include:
 
-- The diff command and commit list.
+- The diff command, the list of untracked files, and the commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Give only the findings, with no preamble and no summary."
 

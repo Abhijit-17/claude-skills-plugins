@@ -3,15 +3,15 @@ name: tdd
 description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
 license: MIT
 metadata:
-  upstream: mattpocock/skills@7739eae skills/engineering/tdd
-  build: "2026-12-19.1"
+  upstream: mattpocock/skills@6634aff skills/engineering/tdd
+  build: "2026-12-20.2"
   additions: "Local, not upstream (keep them at the next upstream update): section When an agent writes the code and the tests (after x.com/addyosmani/status/2133821323004760171, content-triage S-20261218-2); properties.md, the property hunt (after x.com/poteto/status/2126754224843473374, S-20261130-4, merged in place of the skill invariant-property-hunt; target choice, tool ladder, step mapping, fail-on-a-break, no weakening and the coverage record after Cursor's pstack create-formal-verification-skill, MIT, own words)"
   requires: codebase-design, two-axis-review
 ---
 
 # Test-Driven Development
 
-Read [RUNTIME.md](RUNTIME.md) first. Skip it only if you already read a RUNTIME.md with the line `Build: 2026-12-19.1` in this session. If your working folder has no code, get it (RUNTIME.md section 4) before the first test.
+Read [RUNTIME.md](RUNTIME.md) first. Skip it only if you already read a RUNTIME.md with the line `Build: 2026-12-20.2` in this session. If your working folder has no code, get it (RUNTIME.md section 4) before the first test.
 
 TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
@@ -37,6 +37,7 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 - **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
 - **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
+- **Mock drift**: a boundary mock returns, raises or writes something the real dependency never would, so the test passes against behaviour that doesn't exist. Take the mock's behaviour from an independent source of truth too: a recorded response, the dependency's docs or types, a contract test.
 - **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
 
 ## When an agent writes the code and the tests

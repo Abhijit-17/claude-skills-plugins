@@ -1,6 +1,6 @@
 # Runtime rules
 
-Build: 2026-12-19.1 (adapted from mattpocock/skills@7739eae)
+Build: 2026-12-20.2 (adapted from mattpocock/skills@6634aff)
 
 These rules adapt this skill to these surfaces: Claude Code CLI, the Claude desktop app (Code tab, chat and Projects), and claude.ai chat and Projects. Read them before step 1 of the skill. When this file and SKILL.md disagree about agents, files, or loading skills, this file wins.
 
