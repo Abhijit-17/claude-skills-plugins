@@ -2,7 +2,7 @@
 Folder: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins
 Machine: home Mac
 Last agent: Claude (claude.ai Project "Skills Plugins and More", Mac folders connected)
-Updated: 2026-12-21 00:25, IST
+Updated: 2026-12-21 00:30, IST
 Status: in progress
 
 ## Goal
@@ -10,13 +10,13 @@ Do the open Skills Plugins work in AB's order, one item at a time. AB's table (2
 Done means: each open part is built (or dropped by AB), committed and pushed in SkillsPlugins and agent-config, recorded in managed-skills.md, uploaded by AB to claude.ai and checked equal to the zip.
 
 ## State
-- SkillsPlugins: the Matt Pocock update commit (it holds this file) is on top of `65ee29a`. Clean.
+- SkillsPlugins: the HANDOFF commit for the office Mac result (it holds this file) is on top of `e7e305e`. Clean.
 - agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config): main = `fdc7d53`. Clean.
 - teach-from-source clone (/Users/abhijit/Downloads/WORKSPACE/GITHUB/SKILLS/teach-from-source, public): main = origin/main = `e0adad8`, tag and release v1.3.0.
 - Local only (gitignored): managed-skills.md, check-skills.py, old-builds/, skills-work/.
 
 ## Done (do not redo)
-- 2026-12-21: Matt Pocock update: grilling, tdd, two-axis-review, implement, improve-codebase-architecture, domain-modeling, all 2026-12-20.2 (upstream `6634aff`). Office package made and tested on a fake home.
+- 2026-12-21: Matt Pocock update, 6 skills 2026-12-20.2 (upstream `6634aff`): grilling, tdd, two-axis-review, implement, improve-codebase-architecture, domain-modeling. On claude.ai (checked). Office Mac updated with office-update.zip: PASS, 36 skills (agent-config `fdc7d53` without REPOS.md).
 - 2026-12-20, 2026-11-25 list, all on claude.ai (checked): part 3 work-automation-interview, part 4 job Comment triage in retro-to-checks, part 5 STATE-MACHINES.md in codebase-design, part 6 test-gap-filler, part 7 file-token-limit-hook, all 2026-12-20.1.
 - 2026-12-20: part 8 security-audit: the Cloudflare skill unchanged in agent-config, pinned at `ff8913c`; not for claude.ai. Details in managed-skills.md. Part 9 life-interview-to-memory: a saved prompt, not a skill; mixed with Brain Dump (AB). Folder /Users/abhijit/Downloads/WORKSPACE/LifeInterview made, with a routing handoff in /Users/abhijit/Downloads/WORKSPACE/BrainDump; AB makes the Project "Life" later.
 - 2026-12-20: 2026-11-21 part 8 work-to-post 2026-12-20.1, on claude.ai (checked). Part 9 home-repo-setup: no skill; REPOS.md and one AGENTS.md line in agent-config (AB: option A).
@@ -27,9 +27,7 @@ Done means: each open part is built (or dropped by AB), committed and pushed in 
 - Earlier: 2026-11-21 list parts 1 to 7; 2026-11-25 list parts 1 (retro-to-checks) and 2 (handoff). agent-config is the install target for Claude Code and Codex.
 
 ## Next step
-1. Check the 6 skills of build 2026-12-20.2 on claude.ai against their zips, after AB saves them.
-2. AB runs office-update.zip on the office Mac (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/RUNBOOK.md, section 6 step 4) and tells PASS or FAIL. No file or output with office data comes back.
-3. Then AB chooses an item of the backlog.
+AB chooses an item of the backlog (see "Decisions and constraints"). Claude's advice: #16 post-pr-followup first.
 
 ## Read order
 1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry, repo rules, "Install targets".
@@ -39,11 +37,11 @@ Done means: each open part is built (or dropped by AB), committed and pushed in 
 ## Decisions and constraints
 - The lists of 2026-11-21 and 2026-11-25 are done (2026-12-20).
 - Backlog (AB, 2026-12-19): #16 post-pr-followup, #17 agent-use-case-gate, #18 judge-evidence-audit, #20 shadow-parity-loop, #22 perf-comparison-workflow, #24 agents-schema-map. Dropped: #5, #23, #25, #26, #27.
-- Per item: draft or diff to AB, save after a yes, check-skills.py ALL PASS, zip, copy to agent-config/skills/<name>/, commit both repos by explicit paths, push (AB's Q7 yes covers items whose tests pass). AB uploads the zip; then check the claude.ai copy against the zip.
+- Per item: draft or diff to AB, save after a yes, check-skills.py ALL PASS, zip, copy to agent-config/skills/<name>/, commit both repos by explicit paths, push (AB's Q7 yes covers items whose tests pass). Send AB the zip renamed to `<name>.skill`: one click on "Save skill" (AB wants the fewest steps). Then check the claude.ai copy: only quotes around `name` can differ.
 - A skill name must not contain "claude" or "anthropic" (claude.ai refuses it; check-skills.py fails it).
 - Never move office code, data or secrets to a personal machine, repo or Project. Never change AB's settings files without a yes. Never push the ContentTriage data folder.
 - Open checks that wait for AB: usage-audit Code Mode off/on run; retro-to-checks on a repo with 100+ review comments; my-open-work first Evening and Morning; merge-risk-score on 3 real PRs; agent-ready-repo-audit full audit; to-spec on a real design question; teach-from-source lesson 0001 of /Users/abhijit/Downloads/LEARNING/low-level-design.
-- Office Mac, after the package gives PASS: my-open-work config, one test of the handoff hook, db-query-index-audit test, spotlight-index-audit run.
+- Office Mac, open for AB: my-open-work config at its first use, one test of the handoff hook, db-query-index-audit test, spotlight-index-audit run.
 - REA 7.2.0 is out; AB said wait.
 - The Project copy of managed-skills.md is behind (the file is too big for one read).
 
@@ -64,8 +62,8 @@ Done means: each open part is built (or dropped by AB), committed and pushed in 
 ## Next prompt
     Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins. Connect it, /Users/abhijit/Downloads/WORKSPACE/ContentTriage and /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync.
     1. Read /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/HANDOFF.md first, then the files in its "Read order".
-    2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins (expect the Matt Pocock update commit after 65ee29a) and in HomeOfficeSync/agent-config (expect fdc7d53). If the result does not match "State", tell me the difference before you change files.
-    3. Continue from "Next step": check the 6 skills on claude.ai, then ask me for the office Mac result.
+    2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins (expect the HANDOFF commit for the office Mac result after e7e305e) and in HomeOfficeSync/agent-config (expect fdc7d53). If the result does not match "State", tell me the difference before you change files.
+    3. Continue from "Next step": ask me which item of the backlog is next, then show me its draft.
     Done means: each open part in "Decisions and constraints" is built or dropped by me, pushed in both repos, recorded in managed-skills.md, and checked on claude.ai after my upload.
     Stop and ask me only if: a choice has no clear answer; a step is destructive; a change is outside the part.
     Keep HANDOFF.md current after each part. Write in ASD-STE100 with full paths. If you have the handoff skill, load it.
@@ -78,4 +76,4 @@ Done means: each open part is built (or dropped by AB), committed and pushed in 
 - 2026-12-19 Claude home: AB's table builds #6 to #21 done, each on claude.ai (checked).
 - 2026-12-20 Claude home: spotlight-index-audit 2026-12-20.1 (query fix after AB's real run); after-check PASS; on claude.ai (checked).
 - 2026-12-20 00:45 Claude home: session closed with this handoff.
-- 2026-12-20 12:40 to 2026-12-21 00:25 Claude home: took over; registry update check; parts 3 to 9 of 2026-11-25 done and committed; parts 3 to 7 checked on claude.ai.
+- 2026-12-20 12:40 to 2026-12-21 00:30 Claude home: took over; registry update check; parts 3 to 9 of 2026-11-25 done and committed; parts 3 to 7 checked on claude.ai.
