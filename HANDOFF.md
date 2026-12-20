@@ -2,16 +2,16 @@
 Folder: /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins
 Machine: home Mac
 Last agent: Claude (claude.ai Project "Skills Plugins and More", Mac folders connected)
-Updated: 2026-12-20 23:55, IST
+Updated: 2026-12-20 23:58, IST
 Status: in progress
 
 ## Goal
-Do the open Skills Plugins work in AB's order, one item at a time. AB's table of the unlisted handoffs (2026-12-19) is done. Now the old lists: /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-25-skillsplugins-all.md (all 9 parts are done), then /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-21-skillsplugins-all.md (parts 8 and 9).
+Do the open Skills Plugins work in AB's order, one item at a time. AB's table (2026-12-19) and the lists of 2026-11-25 and 2026-11-21 are done.
 Done means: each open part is built (or dropped by AB), committed and pushed in SkillsPlugins and agent-config, recorded in managed-skills.md, uploaded by AB to claude.ai and checked equal to the zip.
 
 ## State
-- SkillsPlugins: the home-repo commit (it holds this file) is on top of `1dcf585`. Clean.
-- agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config): main = `f9c0146`. Clean.
+- SkillsPlugins: the REPOS.md scan commit (it holds this file) is on top of `bd1d844`. Clean.
+- agent-config (/Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config): main = `d00768f`. Clean.
 - teach-from-source clone (/Users/abhijit/Downloads/WORKSPACE/GITHUB/SKILLS/teach-from-source, public): main = origin/main = `e0adad8`, tag and release v1.3.0.
 - Local only (gitignored): managed-skills.md, check-skills.py, old-builds/, skills-work/.
 
@@ -26,8 +26,7 @@ Done means: each open part is built (or dropped by AB), committed and pushed in 
 - Earlier: 2026-11-21 list parts 1 to 7; 2026-11-25 list parts 1 (retro-to-checks) and 2 (handoff). agent-config is the install target for Claude Code and Codex.
 
 ## Next step
-1. Scan /Users/abhijit/Downloads (with LEARNING), /Users/abhijit/Documents, /Users/abhijit/Desktop, /Users/abhijit/mac-tuneup, /Users/abhijit/printing-press and /Users/abhijit/claude-status-line (read-only; the request got no answer on 2026-12-20), and add the useful folders to /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync/agent-config/REPOS.md (AB approved).
-2. Both old lists are done. AB chooses the next work: the backlog, or the update of the adapted Matt Pocock skills.
+The two old lists are done. AB chooses the next work: (1) the update of the adapted Matt Pocock skills (recommended; compare upstream `7739eae..HEAD`, and `2b7ab8c..HEAD` for domain-modeling), or (2) one item of the backlog.
 
 ## Read order
 1. /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/managed-skills.md : registry, repo rules, "Install targets".
@@ -35,7 +34,7 @@ Done means: each open part is built (or dropped by AB), committed and pushed in 
 3. /Users/abhijit/Downloads/WORKSPACE/ContentTriage/handoffs/HANDOFF-2026-11-21-skillsplugins-all.md : parts 8 and 9.
 
 ## Decisions and constraints
-- The lists of 2026-11-21 and 2026-11-25 are done (2026-12-20). Open: the scan for REPOS.md (Next step 1).
+- The lists of 2026-11-21 and 2026-11-25 are done (2026-12-20).
 - Backlog (AB, 2026-12-19): #16 post-pr-followup, #17 agent-use-case-gate, #18 judge-evidence-audit, #20 shadow-parity-loop, #22 perf-comparison-workflow, #24 agents-schema-map. Dropped: #5, #23, #25, #26, #27.
 - Per item: draft or diff to AB, save after a yes, check-skills.py ALL PASS, zip, copy to agent-config/skills/<name>/, commit both repos by explicit paths, push (AB's Q7 yes covers items whose tests pass). AB uploads the zip; then check the claude.ai copy against the zip.
 - A skill name must not contain "claude" or "anthropic" (claude.ai refuses it; check-skills.py fails it).
@@ -62,8 +61,8 @@ Done means: each open part is built (or dropped by AB), committed and pushed in 
 ## Next prompt
     Continue the work in /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins. Connect it, /Users/abhijit/Downloads/WORKSPACE/ContentTriage and /Users/abhijit/Downloads/WORKSPACE/HomeOfficeSync.
     1. Read /Users/abhijit/Downloads/WORKSPACE/SkillsPlugins/HANDOFF.md first, then the files in its "Read order".
-    2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins (expect the home-repo commit after 1dcf585) and in HomeOfficeSync/agent-config (expect f9c0146). If the result does not match "State", tell me the difference before you change files.
-    3. Continue from "Next step": the scan for REPOS.md, then ask me for the next work.
+    2. Check the state: git status -sb and git log -3 --oneline in SkillsPlugins (expect the REPOS.md scan commit after bd1d844) and in HomeOfficeSync/agent-config (expect d00768f). If the result does not match "State", tell me the difference before you change files.
+    3. Continue from "Next step": ask me which work is next.
     Done means: each open part in "Decisions and constraints" is built or dropped by me, pushed in both repos, recorded in managed-skills.md, and checked on claude.ai after my upload.
     Stop and ask me only if: a choice has no clear answer; a step is destructive; a change is outside the part.
     Keep HANDOFF.md current after each part. Write in ASD-STE100 with full paths. If you have the handoff skill, load it.
@@ -76,4 +75,4 @@ Done means: each open part is built (or dropped by AB), committed and pushed in 
 - 2026-12-19 Claude home: AB's table builds #6 to #21 done, each on claude.ai (checked).
 - 2026-12-20 Claude home: spotlight-index-audit 2026-12-20.1 (query fix after AB's real run); after-check PASS; on claude.ai (checked).
 - 2026-12-20 00:45 Claude home: session closed with this handoff.
-- 2026-12-20 12:40 to 23:55 Claude home: took over; registry update check; parts 3 to 9 of 2026-11-25 done and committed; parts 3 to 7 checked on claude.ai.
+- 2026-12-20 12:40 to 23:58 Claude home: took over; registry update check; parts 3 to 9 of 2026-11-25 done and committed; parts 3 to 7 checked on claude.ai.
