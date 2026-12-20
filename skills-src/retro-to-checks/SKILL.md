@@ -1,10 +1,10 @@
 ---
 name: retro-to-checks
-description: After an agent or a person makes a mistake that a written rule (CLAUDE.md, AGENTS.md, a style guide, review notes) did not prevent, turn that rule into a deterministic check (architecture rule, type, lint rule, test, pre-commit hook, CI step), prove it on the real past mistake, and make it a gate, so the same mistake cannot happen again. Use when the user says "retro", "this happened again", "add a check so Claude stops doing X", "make this a lint rule", "turn this AGENTS.md rule into a test", asks for an ArchUnit or Spring Modulith test for a written rule, or after an agent breaks a rule that is already written down, even if the user does not ask for a check by name. Also use it to audit all agent-facing text of a repo and keep only the lines that help, to mine past review comments and incidents for rules, or to log friction during agent work.
+description: After an agent or a person makes a mistake that a written rule (CLAUDE.md, AGENTS.md, a style guide, review notes) did not prevent, turn that rule into a deterministic check (architecture rule, type, lint rule, test, pre-commit hook, CI step), prove it on the real past mistake, and make it a gate, so the same mistake cannot happen again. Use when the user says "retro", "this happened again", "add a check so Claude stops doing X", "make this a lint rule", "turn this AGENTS.md rule into a test", asks for an ArchUnit or Spring Modulith test for a written rule, or after an agent breaks a rule that is already written down, even if the user does not ask for a check by name. Also use it to audit all agent-facing text of a repo and keep only the lines that help, to mine past review comments and incidents for rules, to clean up the code comments of a folder (comment triage), or to log friction during agent work.
 license: MIT
 metadata:
-  build: "2026-12-19.1"
-  source: "x.com/mattpocockuk/status/2099859946053533933; related talk youtube.com/watch?v=O_zcc6Xl12g (Lauren Tan: each agent mistake becomes a lint rule); approved as content-triage Proposal S-20261114-6. Build 2026-12-13.1: guard order and proof on a past bug after x.com/RayFernando1337/status/2124222002076733869 (S-20261122-2); architecture tests for AGENTS.md rules after youtube.com/watch?v=meQlaQiM6jY and github.com/danvega/agents-md-archunit (Dan Vega, S-20261124-1). Build 2026-12-19.1: job Text audit after x.com/poteto/status/2128593148456898836 and 2128595523787431957 (S-20261204-1, merged in place of the skill context-text-ablation); job Review history after youtube.com/watch?v=Hs6nyeN5-bw (Aviator, S-20261205-1) and youtube.com/watch?v=EBh4TtQi7Qs (Uber, S-20261211-1); job Friction log after youtube.com/watch?v=Zo4hSRXD1Ww (Kent C. Dodds, S-20261203-1, merged in place of the skill agent-friction-log)"
+  build: "2026-12-20.1"
+  source: "x.com/mattpocockuk/status/2099859946053533933; related talk youtube.com/watch?v=O_zcc6Xl12g (Lauren Tan: each agent mistake becomes a lint rule); approved as content-triage Proposal S-20261114-6. Build 2026-12-13.1: guard order and proof on a past bug after x.com/RayFernando1337/status/2124222002076733869 (S-20261122-2); architecture tests for AGENTS.md rules after youtube.com/watch?v=meQlaQiM6jY and github.com/danvega/agents-md-archunit (Dan Vega, S-20261124-1). Build 2026-12-19.1: job Text audit after x.com/poteto/status/2128593148456898836 and 2128595523787431957 (S-20261204-1, merged in place of the skill context-text-ablation); job Review history after youtube.com/watch?v=Hs6nyeN5-bw (Aviator, S-20261205-1) and youtube.com/watch?v=EBh4TtQi7Qs (Uber, S-20261211-1); job Friction log after youtube.com/watch?v=Zo4hSRXD1Ww (Kent C. Dodds, S-20261203-1, merged in place of the skill agent-friction-log). Build 2026-12-20.1: job Comment triage after x.com/mattpocockuk/status/2123798388227403983 and the pstack skill no-comments of github.com/cursor/plugins (S-20261122-1, merged in place of the skill comment-triage)"
 ---
 
 # Retro to checks
@@ -26,6 +26,7 @@ A written rule asks an agent to remember. A check makes the mistake fail the bui
 | A check for one rule that failed | Steps 1 to 8 below |
 | An audit of all agent-facing text of a repo: which lines help, which a check can replace | [references/text-audit.md](references/text-audit.md) |
 | Many rules from past review comments, incidents and reverts | [references/review-history.md](references/review-history.md) |
+| A clean-up of the code comments in one folder or module | [references/comment-triage.md](references/comment-triage.md) |
 | A log of friction during and after an agent task | [references/friction-log.md](references/friction-log.md) |
 
 ## Step 1. Describe the mistake and the rule that failed
@@ -114,7 +115,7 @@ If the steering file (AGENTS.md, CLAUDE.md) has no "done means" text, propose th
 
 Do this only when the user asks, or after a yes to your proposal. Show each change first (rule 1).
 
-- **Comments:** a comment that only restates the code: propose to delete it. A comment that holds a real constraint: encode the constraint as a check (a type, a test or a lint rule, through steps 3 to 6), then delete the comment.
+- **Comments:** use [references/comment-triage.md](references/comment-triage.md).
 - **Tests that pin the implementation:** propose to replace them with behavior tests (models, tests against a real database, end-to-end tests). Ask the user first. Never remove a test that guards security or legal behavior (rule 2).
 
 ## Done
